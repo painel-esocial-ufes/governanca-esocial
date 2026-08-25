@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Governança Operacional SIAPE + eSocial | UFES v5.1</title>
+    <title>Governança Operacional SIAPE + eSocial | UFES v5.2</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -1544,6 +1544,9 @@
         .day-detail-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
         .day-detail-form { display:grid; gap:10px; margin-top:14px; }
         .day-detail-form label span { display:block; font-size:10px; font-weight:700; margin-bottom:4px; }
+        .day-detail-form select { width:100%; min-height:38px; padding:8px 10px; border:1px solid var(--border); border-radius:7px; background:var(--surface2); color:var(--text); font:inherit; font-size:11px; }
+        .day-detail-help { padding:8px 10px; border-left:3px solid #d97706; border-radius:0 6px 6px 0; background:#fff8e7; color:#72550a; font-size:10px; line-height:1.45; }
+        body.dark-mode .day-detail-help { background:rgba(217,119,6,.12); color:#f4c76f; }
         .check-field { display:flex; align-items:center; gap:7px; font-size:11px; }
         .calendar-config-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:15px 0; }
         .calendar-config-grid label { font-size:10px; font-weight:700; }
@@ -2029,7 +2032,7 @@
         }
 
 
-        /* ========== CENTRAL eSOCIAL / v5.1 ========== */
+        /* ========== CENTRAL eSOCIAL / v5.2 ========== */
         .central-toolbar { display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; }
         .central-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
         .central-filters select { padding:8px 10px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:11px; }
@@ -2402,7 +2405,7 @@
 
         </nav>
         <div class="sidebar-footer">
-            UFES · v5.1 · 2026<br>
+            UFES · v5.2 · 2026<br>
             <span class="version-badge">☁️ Firebase</span>
         </div>
     </aside>
@@ -3482,10 +3485,44 @@
             return plan.periods.find(period => dateKey >= period.start && dateKey <= period.end) || null;
         }
 
+        function getOperationalTypeTemplate(type, plan) {
+            const configured = plan?.periods?.find(period => period.type === type);
+            if (configured) return configured;
+            const defaults = {
+                esocial: {
+                    type: 'esocial', title: 'Atuação exclusiva no eSocial', shortTitle: 'eSocial',
+                    description: 'Análise de eventos rejeitados e retidos, eventos de pagamento e eventos cadastrais.'
+                },
+                setores: {
+                    type: 'setores', title: 'Atuação nos respectivos setores', shortTitle: 'Setores CARP/SPD',
+                    description: 'Roni no CARP; Rafa e Fabi no SPD.'
+                },
+                lepisma: {
+                    type: 'lepisma', title: 'Retorno às atividades do eSocial', shortTitle: 'eSocial · Lepisma',
+                    description: 'Análise e despacho dos processos constantes na caixa do Lepisma.'
+                }
+            };
+            return defaults[type] || null;
+        }
+
+        function getOperationalDayPeriod(dateKey, plan = getOperationalCalendar(dateKey.slice(0,7))) {
+            const automaticPeriod = getOperationalPeriod(dateKey, plan);
+            const overrideType = state.calendarEvents?.[dateKey]?.activityType;
+            if (!['esocial', 'setores', 'lepisma'].includes(overrideType)) return automaticPeriod;
+            const template = getOperationalTypeTemplate(overrideType, plan);
+            return template ? {
+                ...template,
+                start: dateKey,
+                end: dateKey,
+                isDayOverride: true,
+                automaticType: automaticPeriod?.type || ''
+            } : automaticPeriod;
+        }
+
         function getOperationalContext(date = new Date()) {
             const key = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
             const plan = getOperationalCalendar();
-            const period = getOperationalPeriod(key, plan);
+            const period = getOperationalDayPeriod(key, plan);
             if (period) return { dateKey: key, period, plan, isUpcoming: false };
             const next = plan?.periods?.find(item => item.start > key);
             return { dateKey: key, period: next || null, plan, isUpcoming: Boolean(next) };
@@ -4915,7 +4952,7 @@
                 setInterval(updateClock, 1000);
                 updateClock();
                 updateSyncIndicator('connected');
-                console.log('✅ Governança Operacional SIAPE + eSocial v5.1 iniciado.');
+                console.log('✅ Governança Operacional SIAPE + eSocial v5.2 iniciado.');
                 console.log('☁️ Firebase Firestore ativo. Sincronização em tempo real.');
                 console.log('👥 Múltiplos usuários simultâneos suportados.');
             } catch (e) {
@@ -5795,7 +5832,7 @@
                 const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
                 const date = new Date(year, month, day);
                 const weekend = date.getDay() === 0 || date.getDay() === 6;
-                const period = getOperationalPeriod(dateKey, plan);
+                const period = getOperationalDayPeriod(dateKey, plan);
                 const evData = state.calendarEvents[dateKey] || {};
                 const milestones = (plan?.milestones || []).filter(item => item.date === dateKey);
                 const classes = ['calendar-day'];
@@ -5869,8 +5906,18 @@
         }
 
         window.openCalDay = function(dateKey) {
-            const evData = state.calendarEvents[dateKey] || { event: false, done: false, obs: '' };
-            const period = getOperationalPeriod(dateKey, getOperationalCalendar(dateKey.slice(0,7)));
+            const evData = state.calendarEvents[dateKey] || { event: false, done: false, obs: '', activityType: '' };
+            const plan = getOperationalCalendar(dateKey.slice(0,7));
+            const automaticPeriod = getOperationalPeriod(dateKey, plan);
+            const period = getOperationalDayPeriod(dateKey, plan);
+            const [dayYear, dayMonth, dayNumber] = dateKey.split('-').map(Number);
+            const weekend = [0, 6].includes(new Date(dayYear, dayMonth - 1, dayNumber).getDay());
+            const activityOptions = [
+                { value: '', label: `Automático — ${automaticPeriod?.shortTitle || 'sem planejamento'}` },
+                { value: 'esocial', label: 'eSocial' },
+                { value: 'setores', label: 'Setores CARP/SPD' },
+                { value: 'lepisma', label: 'eSocial · Lepisma' }
+            ];
             const detailDiv = document.getElementById('calDayDetail');
             const content = document.getElementById('calDayDetailContent');
             if (!detailDiv || !content) return;
@@ -5878,6 +5925,8 @@
                 <div class="day-detail-heading"><div><span class="eyebrow">${formatDateLongBR(dateKey)}</span><h3>${escHtml(period?.title || 'Sem planejamento')}</h3></div>${period ? `<span class="assignment-badge">${escHtml(period.shortTitle)}</span>` : ''}</div>
                 <p>${escHtml(period?.description || 'Não há período operacional definido para este dia.')}</p>
                 <div class="day-detail-form">
+                    <label><span>Atividade da equipe neste dia</span><select onchange="updateCalDay('${dateKey}','activityType',this.value)" ${weekend ? 'disabled' : ''}>${activityOptions.map(option => `<option value="${option.value}" ${String(evData.activityType || '') === option.value ? 'selected' : ''}>${escHtml(option.label)}</option>`).join('')}</select></label>
+                    <div class="day-detail-help">${weekend ? 'Este dia está marcado como sem expediente.' : 'A alteração vale somente para este dia. A data e os marcos da folha, como “Abertura da próxima folha”, permanecem inalterados.'}</div>
                     <label><span>Observação específica do dia</span><textarea onchange="updateCalDay('${dateKey}','obs',this.value)" placeholder="Inclua uma ocorrência, reunião ou ajuste excepcional.">${escHtml(evData.obs||'')}</textarea></label>
                     <label class="check-field"><input type="checkbox" ${evData.done?'checked':''} onchange="updateCalDay('${dateKey}','done',this.checked)"> Marcar atividades do dia como concluídas</label>
                 </div>`;
@@ -5887,10 +5936,12 @@
 
         window.updateCalDay = function(dateKey, field, value) {
             if (!ensureCompetenciaWritable(dateKey.slice(0,7))) { renderCalendar(); return; }
-            if (!state.calendarEvents[dateKey]) state.calendarEvents[dateKey] = { event: false, done: false, obs: '' };
-            state.calendarEvents[dateKey][field] = value;
+            if (!state.calendarEvents[dateKey]) state.calendarEvents[dateKey] = { event: false, done: false, obs: '', activityType: '' };
+            if (field === 'activityType' && !value) delete state.calendarEvents[dateKey].activityType;
+            else state.calendarEvents[dateKey][field] = value;
             scheduleSave();
             renderCalendar();
+            if (field === 'activityType') openCalDay(dateKey);
         };
 
         window.changeCalMonth = function(delta) {
@@ -5951,7 +6002,7 @@
                 const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const date = new Date(year, month, day);
                 const weekend = date.getDay() === 0 || date.getDay() === 6;
-                const period = getOperationalPeriod(dateKey, plan);
+                const period = getOperationalDayPeriod(dateKey, plan);
                 const dayMilestones = (plan?.milestones || []).filter(item => item.date === dateKey);
                 const evData = state.calendarEvents[dateKey] || {};
                 const classes = ['pdf-day'];
@@ -8091,7 +8142,7 @@
             console.log('☁️ Firebase Firestore · Múltiplas competências · Sincronização em tempo real');
             console.log('👥 Múltiplos usuários simultâneos suportados.');
             console.log('💡 Ctrl+S para salvar manualmente.');
-            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Cadastro de Servidores · Rubricas · Links Úteis v5.1 ativos.');
+            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Cadastro de Servidores · Rubricas · Links Úteis v5.2 ativos.');
             console.log('🔗 Coluna Link substituiu a coluna Acesso na tabela Lepisma.');
         });
     </script>
