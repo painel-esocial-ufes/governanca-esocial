@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Governança Operacional SIAPE + eSocial | UFES v5.3</title>
+    <title>Governança Operacional SIAPE + eSocial | UFES v5.4</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -1502,8 +1502,6 @@
         .overview-esocial { background:#2563a8; }
         .overview-setores { background:#0f766e; }
         .overview-lepisma { background:#6d45a4; }
-        .overview-manual { outline:2px solid #fbbf24; outline-offset:-2px; }
-        .overview-manual span::after { content:' · ajuste manual'; color:#fff4bd; opacity:1; }
         .empty-plan { width:100%; display:flex; flex-direction:column; gap:4px; }
         .calendar-main-card { padding:0; overflow:hidden; }
         .calendar-month-header { display:grid; grid-template-columns:40px 1fr 40px; align-items:center; gap:12px; text-align:center; padding:16px 18px; border-bottom:1px solid var(--border); }
@@ -1812,7 +1810,6 @@
             body.print-calendar-pdf .pdf-period-esocial { background:#2563a8; }
             body.print-calendar-pdf .pdf-period-setores { background:#0f766e; }
             body.print-calendar-pdf .pdf-period-lepisma { background:#6d45a4; }
-            body.print-calendar-pdf .pdf-period-manual { min-width:29mm; box-shadow:inset 0 0 0 .65mm #fbbf24; }
             body.print-calendar-pdf .pdf-calendar-panel {
                 margin-top:1.7mm;
                 border:.35mm solid #9baebe;
@@ -1984,7 +1981,6 @@
             body.print-calendar-pdf .pdf-summary-esocial { border-left-color:#2563eb; }
             body.print-calendar-pdf .pdf-summary-setores { border-left-color:#0f766e; }
             body.print-calendar-pdf .pdf-summary-lepisma { border-left-color:#7c3aed; }
-            body.print-calendar-pdf .pdf-summary-manual { background:#fff8e7; box-shadow:inset 0 0 0 .25mm #f2c451; }
             body.print-calendar-pdf .pdf-summary-step strong,
             body.print-calendar-pdf .pdf-summary-step span { display:block; }
             body.print-calendar-pdf .pdf-summary-step strong {
@@ -2036,7 +2032,7 @@
         }
 
 
-        /* ========== CENTRAL eSOCIAL / v5.3 ========== */
+        /* ========== CENTRAL eSOCIAL / v5.4 ========== */
         .central-toolbar { display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; }
         .central-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
         .central-filters select { padding:8px 10px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:11px; }
@@ -2409,7 +2405,7 @@
 
         </nav>
         <div class="sidebar-footer">
-            UFES · v5.3 · 2026<br>
+            UFES · v5.4 · 2026<br>
             <span class="version-badge">☁️ Firebase</span>
         </div>
     </aside>
@@ -5013,7 +5009,7 @@
                 setInterval(updateClock, 1000);
                 updateClock();
                 updateSyncIndicator('connected');
-                console.log('✅ Governança Operacional SIAPE + eSocial v5.3 iniciado.');
+                console.log('✅ Governança Operacional SIAPE + eSocial v5.4 iniciado.');
                 console.log('☁️ Firebase Firestore ativo. Sincronização em tempo real.');
                 console.log('👥 Múltiplos usuários simultâneos suportados.');
             } catch (e) {
@@ -5928,7 +5924,7 @@
             const segments = getOperationalSummarySegments(plan);
             container.innerHTML = segments.map(period => {
                 const days = countSegmentBusinessDays(period.start, period.end);
-                return `<div class="overview-period overview-${period.type}${period.isDayOverride ? ' overview-manual' : ''}" style="flex:${days}">
+                return `<div class="overview-period overview-${period.type}" style="flex:${days}">
                     <span>${formatOperationalRange(period.start, period.end)}</span>
                     <strong>${escHtml(period.title)}</strong>
                     <small>${escHtml(period.description)}</small>
@@ -5945,7 +5941,7 @@
             }
             const segments = getOperationalSummarySegments(plan);
             container.innerHTML = segments.map(period => `
-                <p><strong>${formatOperationalRange(period.start, period.end)} — ${escHtml(period.shortTitle || period.title)}</strong>${period.isDayOverride ? ' <em>(ajuste manual)</em>' : ''}<br>${escHtml(period.description)}</p>
+                <p><strong>${formatOperationalRange(period.start, period.end)} — ${escHtml(period.shortTitle || period.title)}</strong><br>${escHtml(period.description)}</p>
             `).join('') + `<p class="management-rule">Critério operacional: quando o S-1299 é transmitido às 07h, a data da transmissão já é considerada disponível para o início das atividades setoriais, pois o expediente começa às 08h. As exceções escolhidas diretamente no calendário prevalecem somente nos respectivos dias.</p>`;
         }
 
@@ -6041,8 +6037,8 @@
             if (summarySegments.length) {
                 periodsContainer.innerHTML = summarySegments.map(period => {
                     const days = Math.max(period.isDayOverride ? 3 : 1, countSegmentBusinessDays(period.start, period.end));
-                    return `<div class="pdf-period pdf-period-${period.type}${period.isDayOverride ? ' pdf-period-manual' : ''}" style="flex:${days}">
-                        <span>${formatOperationalRange(period.start, period.end)}${period.isDayOverride ? ' · ajuste manual' : ''}</span>
+                    return `<div class="pdf-period pdf-period-${period.type}" style="flex:${days}">
+                        <span>${formatOperationalRange(period.start, period.end)}</span>
                         <strong>${escHtml(period.shortTitle || period.title)}</strong>
                         <small>${escHtml(period.description)}</small>
                     </div>`;
@@ -6103,8 +6099,8 @@
             grid.innerHTML = html;
 
             summary.style.gridTemplateColumns = summarySegments.length > 3 ? 'repeat(2,1fr)' : `repeat(${Math.max(1, summarySegments.length)},1fr)`;
-            summary.innerHTML = summarySegments.length ? summarySegments.map(period => `<div class="pdf-summary-step pdf-summary-${period.type}${period.isDayOverride ? ' pdf-summary-manual' : ''}">
-                <strong>${formatOperationalRange(period.start, period.end)} - ${escHtml(period.shortTitle || period.title)}${period.isDayOverride ? ' (ajuste manual)' : ''}</strong>
+            summary.innerHTML = summarySegments.length ? summarySegments.map(period => `<div class="pdf-summary-step pdf-summary-${period.type}">
+                <strong>${formatOperationalRange(period.start, period.end)} - ${escHtml(period.shortTitle || period.title)}</strong>
                 <span>${escHtml(period.description)}</span>
             </div>`).join('') : '<div class="pdf-summary-step"><strong>Sem planejamento</strong><span>Importe o relatório da folha ou configure os períodos.</span></div>';
 
@@ -6113,7 +6109,7 @@
                 <time>${formatDateBR(item.date)}</time><span>${escHtml(item.title)}</span>
             </div>`).join('') : '<div class="pdf-deadline"><time>--/--</time><span>Sem marcos cadastrados.</span></div>';
 
-            if (source) source.textContent = `Fonte: ${plan?.source || 'planejamento operacional'} · Referência ${plan?.reference || formatCompKey(competence)}.${summarySegments.some(period => period.isDayOverride) ? ' Ajustes manuais do calendário considerados.' : ''}`;
+            if (source) source.textContent = `Fonte: ${plan?.source || 'planejamento operacional'} · Referência ${plan?.reference || formatCompKey(competence)}.`;
             if (generatedAt) generatedAt.textContent = `Gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`;
         }
 
@@ -8203,7 +8199,7 @@
             console.log('☁️ Firebase Firestore · Múltiplas competências · Sincronização em tempo real');
             console.log('👥 Múltiplos usuários simultâneos suportados.');
             console.log('💡 Ctrl+S para salvar manualmente.');
-            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Cadastro de Servidores · Rubricas · Links Úteis v5.3 ativos.');
+            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Cadastro de Servidores · Rubricas · Links Úteis v5.4 ativos.');
             console.log('🔗 Coluna Link substituiu a coluna Acesso na tabela Lepisma.');
         });
     </script>
