@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Governança Operacional SIAPE + eSocial | UFES v5.4</title>
+    <title>Governança Operacional SIAPE + eSocial | UFES v5.5</title>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -2032,7 +2032,7 @@
         }
 
 
-        /* ========== CENTRAL eSOCIAL / v5.4 ========== */
+        /* ========== CENTRAL eSOCIAL / v5.5 ========== */
         .central-toolbar { display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; }
         .central-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
         .central-filters select { padding:8px 10px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:11px; }
@@ -2346,6 +2346,88 @@
         @media (max-width:900px) { .polare-layout,.dashboard-work-grid { grid-template-columns:1fr; } .polare-kpis { grid-template-columns:repeat(2,1fr); } .chat-shell { grid-template-columns:220px minmax(0,1fr); } }
         @media (max-width:700px) { .central-kpis,.daily-work-grid,.polare-kpis,.useful-links-grid,.my-work-summary { grid-template-columns:1fr; } .import-preview-item { grid-template-columns:1fr; } .monthly-board-header { align-items:flex-start; flex-direction:column; } .staff-form { grid-template-columns:1fr; } .staff-row,.closure-row { align-items:flex-start; flex-direction:column; } .course-row { grid-template-columns:52px minmax(0,1fr); } .course-row .reference-link-btn { grid-column:1/-1; width:100%; } .reference-intro { align-items:flex-start; } .team-sheet-toolbar { align-items:flex-start; flex-direction:column; } .team-sheet-toolbar-actions { width:100%; } .team-sheet-toolbar-actions .btn { flex:1; } .chat-shell { grid-template-columns:1fr; } .chat-sidebar { max-height:230px; border-right:0; border-bottom:1px solid var(--border); } .chat-contact-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .chat-contact-section { grid-column:1/-1; } .chat-messages { max-height:48vh; } .chat-message { max-width:88%; } .chat-heading-actions { justify-content:flex-start; } .chat-emoji-grid { grid-template-columns:repeat(7,1fr); } .chat-top-alert-label { display:none; } }
 
+        /* ========== CALENDÁRIO E CALCULADORA DE PRAZOS eSOCIAL ========== */
+        .esocial-deadline-panel { margin-top:16px; padding:22px; overflow:hidden; }
+        .deadline-panel-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:15px; }
+        .deadline-panel-heading h2 { margin:3px 0 4px; color:var(--text); font-size:23px; }
+        .deadline-panel-heading p { max-width:780px; color:var(--text3); font-size:14px; line-height:1.5; }
+        .deadline-reference-chip { min-width:155px; padding:10px 13px; border:1px solid var(--border); border-radius:9px; background:var(--surface2); text-align:right; }
+        .deadline-reference-chip span,.deadline-reference-chip strong { display:block; }
+        .deadline-reference-chip span { color:var(--text3); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; }
+        .deadline-reference-chip strong { margin-top:2px; color:var(--primary-light); font-size:16px; }
+        .deadline-legend { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:15px; }
+        .deadline-legend span { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border:1px solid var(--border); border-radius:999px; background:var(--surface2); color:var(--text2); font-size:12px; font-weight:700; }
+        .deadline-legend i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+        .deadline-block + .deadline-block { margin-top:19px; }
+        .deadline-block-title { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:9px; }
+        .deadline-block-title h3 { font-size:18px; }
+        .deadline-block-title span { color:var(--text3); font-size:12px; }
+        .deadline-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+        .deadline-card-grid.nonperiodic { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        .esocial-deadline-card { min-width:0; padding:14px; border:1px solid var(--border); border-top:4px solid #2563eb; border-radius:9px; background:var(--surface); }
+        .esocial-deadline-card.nonperiodic { border-top-color:#0f766e; }
+        .deadline-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+        .deadline-card-code { color:#104c7a; font:800 16px/1 var(--font-mono); }
+        .deadline-card-kind { color:var(--text3); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
+        .esocial-deadline-card h4 { margin:10px 0; min-height:36px; color:var(--text); font-size:15px; line-height:1.3; }
+        .deadline-card-row { display:grid; grid-template-columns:105px 1fr; gap:8px; padding:7px 0; border-top:1px solid var(--border-light); }
+        .deadline-card-row span { color:var(--text3); font-size:10px; font-weight:800; text-transform:uppercase; }
+        .deadline-card-row strong { color:var(--text2); font-size:13px; line-height:1.35; text-align:right; }
+        .deadline-safe-box { margin-top:9px; padding:10px; border:1px solid #bce3d8; border-radius:7px; background:var(--success-bg); }
+        .deadline-safe-box span,.deadline-safe-box strong,.deadline-safe-box small { display:block; }
+        .deadline-safe-box span { color:#287263; font-size:10px; font-weight:800; text-transform:uppercase; }
+        .deadline-safe-box strong { margin:2px 0; color:#075f4d; font-size:18px; }
+        .deadline-safe-box small { color:#41695f; font-size:11px; line-height:1.35; }
+        .deadline-card-note { margin-top:9px; color:var(--text3); font-size:12px; line-height:1.45; }
+        .deadline-control-note { margin-top:15px; padding:12px 14px; border:1px solid var(--warning-light); border-radius:8px; background:var(--warning-bg); color:#72550a; font-size:13px; line-height:1.5; }
+
+        .deadline-calc-layout { display:grid; grid-template-columns:minmax(410px,.9fr) minmax(510px,1.15fr); gap:16px; align-items:start; }
+        .deadline-calc-form,.deadline-calc-result,.deadline-history-card { padding:21px; }
+        .deadline-calc-form h3,.deadline-calc-result h3,.deadline-history-card h3 { margin:0; color:var(--text); font-size:21px; }
+        .deadline-calc-intro { margin:5px 0 16px; color:var(--text3); font-size:14px; line-height:1.5; }
+        .deadline-report-select { display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:14px; }
+        .deadline-report-select select,.deadline-form-grid input,.deadline-form-grid select { width:100%; min-height:44px; padding:9px 11px; border:1px solid var(--border); border-radius:8px; background:var(--surface2); color:var(--text); font:inherit; font-size:14px; }
+        .deadline-report-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:15px; }
+        .deadline-report-summary div { padding:9px; border:1px solid var(--border); border-radius:7px; background:var(--surface2); }
+        .deadline-report-summary span,.deadline-report-summary strong { display:block; }
+        .deadline-report-summary span { color:var(--text3); font-size:10px; font-weight:800; text-transform:uppercase; }
+        .deadline-report-summary strong { margin-top:3px; color:var(--text); font-size:13px; line-height:1.3; }
+        .deadline-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .deadline-form-grid .wide { grid-column:1/-1; }
+        .deadline-form-grid label > span { display:block; margin-bottom:5px; color:var(--text2); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.4px; }
+        .deadline-payment-option { display:flex!important; gap:9px; align-items:flex-start; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--info-bg); color:var(--text2); font-size:12px; font-weight:700; text-transform:none!important; }
+        .deadline-payment-option input { width:auto; min-height:0; margin-top:2px; accent-color:var(--accent); }
+        .deadline-calc-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:15px; }
+        .deadline-placeholder { min-height:350px; display:grid; place-items:center; padding:30px; border:1px dashed var(--border); border-radius:10px; background:var(--surface2); color:var(--text3); text-align:center; font-size:13px; }
+        .deadline-placeholder strong { display:block; margin-bottom:5px; color:var(--text); font-size:18px; }
+        .deadline-result-status { margin-bottom:14px; padding:16px; border-left:6px solid #2563eb; border-radius:9px; background:var(--info-bg); }
+        .deadline-result-status.green { border-color:#0f766e; background:var(--success-bg); }
+        .deadline-result-status.amber { border-color:#d97706; background:var(--warning-bg); }
+        .deadline-result-status.red { border-color:#dc2626; background:var(--danger-bg); }
+        .deadline-result-status span,.deadline-result-status strong,.deadline-result-status small { display:block; }
+        .deadline-result-status span { font-size:9px; font-weight:800; text-transform:uppercase; }
+        .deadline-result-status strong { margin:3px 0; color:var(--text); font-size:20px; }
+        .deadline-result-status small { color:var(--text2); font-size:12px; line-height:1.45; }
+        .deadline-event-flow { display:flex; flex-wrap:wrap; gap:7px; margin:11px 0 15px; }
+        .deadline-event-flow b { padding:8px 10px; border-radius:7px; background:#e8f2fb; color:#0e5a93; font:800 14px/1 var(--font-mono); }
+        .deadline-event-flow i { align-self:center; color:var(--text3); font-style:normal; font-weight:800; }
+        body.dark-mode .deadline-event-flow b { background:#17364c; color:#8dccfa; }
+        .deadline-result-list { display:grid; gap:7px; }
+        .deadline-result-row { display:grid; grid-template-columns:155px 1fr; gap:10px; padding:10px 11px; border:1px solid var(--border); border-radius:7px; background:var(--surface); }
+        .deadline-result-row span { color:var(--text3); font-size:10px; font-weight:800; text-transform:uppercase; }
+        .deadline-result-row strong { color:var(--text2); font-size:13px; line-height:1.4; text-align:right; }
+        .deadline-warnings { display:grid; gap:6px; margin-top:12px; }
+        .deadline-warning { padding:9px 11px; border:1px solid var(--warning-light); border-radius:7px; background:var(--warning-bg); color:#72550a; font-size:12px; line-height:1.45; }
+        .deadline-explanation { margin-top:12px; padding:12px; border-radius:8px; background:var(--surface2); color:var(--text2); font-size:13px; line-height:1.5; }
+        .deadline-history-card { margin-top:16px; overflow:auto; }
+        .deadline-history-table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+        .deadline-history-table th { padding:9px; background:var(--surface3); color:var(--text3); font-size:10px; text-align:left; text-transform:uppercase; }
+        .deadline-history-table td { padding:10px 9px; border-bottom:1px solid var(--border); vertical-align:top; }
+        .deadline-history-table strong,.deadline-history-table small { display:block; }
+        .deadline-history-table small { margin-top:3px; color:var(--text3); }
+        @media (max-width:1200px) { .deadline-card-grid,.deadline-card-grid.nonperiodic { grid-template-columns:repeat(2,minmax(0,1fr)); } .deadline-calc-layout { grid-template-columns:1fr; } }
+        @media (max-width:700px) { .deadline-panel-heading,.deadline-block-title { align-items:stretch; flex-direction:column; } .deadline-reference-chip { text-align:left; } .deadline-card-grid,.deadline-card-grid.nonperiodic,.deadline-form-grid { grid-template-columns:1fr; } .deadline-form-grid .wide { grid-column:auto; } .deadline-report-summary { grid-template-columns:1fr 1fr; } .deadline-report-select { grid-template-columns:1fr; } .deadline-result-row { grid-template-columns:1fr; } .deadline-result-row strong { text-align:left; } .deadline-history-table { min-width:760px; } }
+
     </style>
 </head>
 <body>
@@ -2387,6 +2469,7 @@
 
             <div class="nav-section">Controle eSocial</div>
             <div class="nav-item" data-page="central"><span class="nav-icon">◎</span> Central eSocial</div>
+            <div class="nav-item" data-page="prazos"><span class="nav-icon">◷</span> Calculadora de Prazos</div>
 
             <div class="nav-section">Processos</div>
             <div class="nav-item" data-page="lepisma"><span class="nav-icon">▰</span> Controle Lepisma</div>
@@ -2405,7 +2488,7 @@
 
         </nav>
         <div class="sidebar-footer">
-            UFES · v5.4 · 2026<br>
+            UFES · v5.5 · 2026<br>
             <span class="version-badge">☁️ Firebase</span>
         </div>
     </aside>
@@ -2598,6 +2681,8 @@
                     <div class="calendar-grid operational-calendar-grid" id="calendarGrid"></div>
                 </div>
 
+                <section class="card esocial-deadline-panel" id="deadlineCalendarPanel"></section>
+
                 <div class="calendar-summary-grid">
                     <div class="card calendar-management-note">
                         <span class="eyebrow">SÍNTESE PARA A CHEFIA</span>
@@ -2613,6 +2698,22 @@
                     <div class="card-header"><h3>Detalhes do dia</h3><button class="btn btn-sm btn-outline" onclick="document.getElementById('calDayDetail').style.display='none'">Fechar</button></div>
                     <div id="calDayDetailContent"></div>
                 </div>
+            </div>
+
+            <!-- PAGE: PRAZOS eSOCIAL -->
+            <div class="page" id="page-prazos">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">CONTROLE PREVENTIVO</span>
+                        <h2>Calculadora de Prazos</h2>
+                        <p>Compare o prazo do evento com os cortes reais do relatório da folha SIAPE.</p>
+                    </div>
+                    <div class="page-heading-actions">
+                        <button class="btn btn-outline" onclick="navigatePublic('calendario')">Ver Calendário Operacional</button>
+                        <button class="btn btn-primary" onclick="document.getElementById('calendarReportInput').click()">Importar relatório da folha</button>
+                    </div>
+                </div>
+                <div id="prazosContent"></div>
             </div>
 
             <!-- PAGE: RELATÓRIO POLARE -->
@@ -3316,6 +3417,7 @@
                 { id: 'rafael', nome: 'Rafael', ativo: true },
                 { id: 'fabianne', nome: 'Fabianne', ativo: true }
             ],
+            deadlineRecords: [],
             teamSpreadsheet: createDefaultTeamSpreadsheet(),
             closedCompetencias: {},
         };
@@ -3323,6 +3425,8 @@
         // ==================== STATE ====================
         let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         let allCompetencias = {};
+        let deadlineDraft = { competencia:'', nome:'', natureza:'contract_temp', vinculo:'temporary', dataFato:'', dataSiape:'', pagamento:true };
+        let currentDeadlineResult = null;
 
         // ==================== HELPERS ====================
         function deepMerge(base, override) {
@@ -3641,6 +3745,7 @@
                 source: config.source || 'Configuração manual',
                 importedAt: new Date().toISOString(),
                 reportDates: config.reportDates || {},
+                schedule: config.schedule || {},
                 rules: {
                     s1299Date,
                     operationalCutoff,
@@ -3669,6 +3774,329 @@
                     }
                 ],
                 milestones: config.milestones || []
+            };
+        }
+
+        // ==================== PRAZOS eSOCIAL ====================
+        const DEADLINE_NATURES = {
+            contract_temp: 'Contratação / início de professor substituto',
+            appointment: 'Nomeação / ingresso de servidor',
+            retirement: 'Aposentadoria',
+            termination: 'Desligamento / fim de contrato',
+            internship_end: 'Fim de estágio',
+            contract_change: 'Alteração contratual com efeito financeiro',
+            financial_adjustment: 'Acerto financeiro'
+        };
+        const DEADLINE_BONDS = {
+            statutory: 'Servidor estatutário',
+            temporary: 'Professor substituto / contratado temporário',
+            commissioned: 'Cargo em comissão',
+            intern: 'Estagiário',
+            employee: 'Empregado público / CLT',
+            retired: 'Aposentado / beneficiário',
+            other: 'Outro vínculo'
+        };
+
+        function deadlineDateLabel(key) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key || ''))) return 'Não localizado';
+            const [year, month, day] = key.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function deadlineNextWeekday(key) {
+            if (!key) return '';
+            const [year, month, day] = key.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            while ([0, 6].includes(date.getDay())) date.setDate(date.getDate() + 1);
+            return getLocalDateKey(date);
+        }
+
+        function deadlinePreviousWeekday(key) {
+            if (!key) return '';
+            const [year, month, day] = key.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            while ([0, 6].includes(date.getDay())) date.setDate(date.getDate() - 1);
+            return getLocalDateKey(date);
+        }
+
+        function deadlineDay15AfterFact(key) {
+            if (!key) return '';
+            const [year, month] = key.split('-').map(Number);
+            return deadlineNextWeekday(getLocalDateKey(new Date(year, month, 15)));
+        }
+
+        function deadlineGeneralDay15(competencia) {
+            if (!/^\d{4}-\d{2}$/.test(String(competencia || ''))) return '';
+            const [year, month] = competencia.split('-').map(Number);
+            return deadlineNextWeekday(getLocalDateKey(new Date(year, month, 15)));
+        }
+
+        function deadlinePointFromWindow(windowData, side = 'end', source = '') {
+            const date = windowData?.[`${side}Date`];
+            const time = windowData?.[`${side}Time`] || '';
+            return date ? { date, time, source } : null;
+        }
+
+        function deadlinePointFromReport(plan, key, time = '', source = '') {
+            const date = plan?.reportDates?.[key] || '';
+            return date ? { date, time, source } : null;
+        }
+
+        function deadlinePointValue(point) {
+            return point?.date ? `${point.date}T${point.time || '23:59'}` : '';
+        }
+
+        function deadlineEarliestPoint(points) {
+            return points.filter(Boolean).sort((a, b) => deadlinePointValue(a).localeCompare(deadlinePointValue(b)))[0] || null;
+        }
+
+        function deadlinePointLabel(point) {
+            return point?.date ? `${deadlineDateLabel(point.date)}${point.time ? ` às ${point.time}` : ''}` : 'Não localizado no relatório';
+        }
+
+        function deadlinePayrollCutoffs(plan) {
+            if (!plan) return { regularSafe:null, normalFinal:null, homologationFinal:null, s1200:null, s1210:null, s1299:null };
+            const schedule = plan.schedule || {};
+            const normalFinal = deadlinePointFromWindow(schedule.updateWindow, 'end', 'Atualização normal da folha') ||
+                deadlinePointFromReport(plan, 'preCalcStart', '20:00', 'Fechamento para pré-cálculo');
+            const regularFound = deadlineEarliestPoint([
+                deadlinePointFromWindow(schedule.demands, 'end', 'Submissão de demandas'),
+                deadlinePointFromWindow(schedule.fileUpdate, 'end', 'Arquivo de atualização'),
+                deadlinePointFromWindow(schedule.financialFiles, 'end', 'Movimentação financeira')
+            ]);
+            const fallbackSafe = normalFinal ? { date:addDays(normalFinal.date, -1), time:'22:00', source:'Corte preventivo estimado' } : null;
+            const homologationFinal = deadlinePointFromWindow(schedule.homologation, 'end', 'Homologação e ajustes') ||
+                deadlinePointFromReport(plan, 'homologation', '22:00', 'Homologação e ajustes');
+            const s1200 = deadlinePointFromWindow(schedule.s1200, 'end', 'S-1200/S-1202/S-1207') ||
+                deadlinePointFromReport(plan, 's1200End', '22:00', 'S-1200/S-1202/S-1207');
+            const s1210 = deadlinePointFromWindow(schedule.s1210, 'end', 'S-1210') ||
+                deadlinePointFromReport(plan, 's1210End', '22:00', 'S-1210');
+            const s1299 = deadlinePointFromWindow(schedule.s1299, 'end', 'S-1299') ||
+                deadlinePointFromReport(plan, 's1299Date', '22:00', 'S-1299');
+            return { regularSafe:regularFound || fallbackSafe || normalFinal, normalFinal, homologationFinal, s1200, s1210, s1299 };
+        }
+
+        function deadlineEventRule(input) {
+            const fact = input.dataFato;
+            const bond = input.vinculo;
+            const remuneration = ['statutory', 'retired'].includes(bond) ? 'S-1202' : 'S-1200';
+            let title = '', events = [], legalDate = '', legalText = '', explanation = '';
+            if (input.natureza === 'contract_temp') {
+                title = 'Contratação ou início de exercício';
+                events = ['S-2200'];
+                legalDate = deadlinePreviousWeekday(addDays(fact, -1));
+                legalText = 'até o dia imediatamente anterior ao início; se cair em fim de semana, use preventivamente o último dia útil anterior';
+                explanation = 'Para professor substituto ou contratado temporário, o cadastro deve estar aceito antes do início e antes de qualquer remuneração.';
+            } else if (input.natureza === 'appointment') {
+                title = 'Nomeação e ingresso';
+                events = ['S-2200'];
+                legalDate = bond === 'statutory' ? deadlineDay15AfterFact(fact) : deadlinePreviousWeekday(addDays(fact, -1));
+                legalText = bond === 'statutory' ? 'até o dia 15 do mês seguinte à entrada em exercício, ou antes de outro evento não periódico' : 'até o dia imediatamente anterior ao início';
+                explanation = 'O ingresso precisa estar aceito antes dos eventos posteriores do trabalhador e antes da remuneração.';
+            } else if (input.natureza === 'retirement') {
+                title = 'Aposentadoria';
+                events = ['S-2299'];
+                legalDate = deadlineDay15AfterFact(fact);
+                legalText = 'até o dia 15 do mês seguinte ao desligamento do vínculo estatutário';
+                explanation = 'No vínculo estatutário, as verbas não são informadas no S-2299: a remuneração segue pelo S-1202 e o pagamento pelo S-1210.';
+            } else if (input.natureza === 'termination') {
+                title = 'Desligamento ou fim de contrato';
+                events = ['S-2299'];
+                if (bond === 'statutory') {
+                    legalDate = deadlineDay15AfterFact(fact);
+                    legalText = 'até o dia 15 do mês seguinte ao desligamento do vínculo estatutário';
+                } else {
+                    legalDate = deadlinePreviousWeekday(addDays(fact, 10));
+                    legalText = 'em até 10 dias corridos após o desligamento; antecipe a conferência se o último dia não for útil fiscal';
+                }
+                explanation = 'O prazo do desligamento não substitui o corte da folha. Para produzir pagamento na competência, o registro também precisa entrar na janela do SIAPE.';
+            } else if (input.natureza === 'internship_end') {
+                title = 'Fim de estágio';
+                events = ['S-2399'];
+                legalDate = deadlineDay15AfterFact(fact);
+                legalText = 'até o dia 15 do mês seguinte ao término do estágio';
+                explanation = 'O término do estagiário usa S-2399; valores aplicáveis seguem pelos eventos periódicos e pelo pagamento.';
+            } else if (input.natureza === 'contract_change') {
+                title = 'Alteração contratual com reflexo financeiro';
+                events = ['S-2206'];
+                legalDate = deadlineDay15AfterFact(fact);
+                legalText = 'até o dia 15 do mês seguinte à competência, ou antes dos eventos mensais quando afetar os totalizadores';
+                explanation = 'Se a alteração modificar valores, ela precisa ser processada antes da remuneração correspondente.';
+            } else {
+                title = 'Acerto financeiro';
+                events = [remuneration];
+                legalDate = deadlineGeneralDay15(input.competencia);
+                legalText = 'regra mensal geral até o dia 15 seguinte; o S-1210 observa o mês do pagamento';
+                explanation = 'A folha importada determina se ainda há janela regular ou apenas homologação. Se o S-1299 já estiver fechado, pode ser necessário reabrir com S-1298 e fechar novamente.';
+            }
+            if (input.pagamento) {
+                if (input.natureza === 'termination' && bond !== 'statutory') events.push('S-1210');
+                else {
+                    if (!events.includes(remuneration)) events.push(remuneration);
+                    events.push('S-1210');
+                }
+            }
+            return { title, events:[...new Set(events)], legalDate, legalText, explanation };
+        }
+
+        function buildDeadlineCalculation(input) {
+            const plan = getOperationalCalendar(input.competencia);
+            const cutoffs = deadlinePayrollCutoffs(plan);
+            const rule = deadlineEventRule(input);
+            const warnings = [];
+            const safePoint = input.pagamento ? cutoffs.regularSafe : cutoffs.normalFinal;
+            let status = 'blue';
+            let statusLabel = 'Prazo legal calculado';
+            let statusDetail = plan ? 'Informe a data do registro no SIAPE para avaliar o enquadramento na folha.' : 'Importe o relatório da folha desta competência para calcular os cortes internos.';
+            if (input.dataSiape && plan) {
+                if (safePoint && input.dataSiape <= safePoint.date) {
+                    status = 'green';
+                    statusLabel = 'Dentro do prazo regular recomendado';
+                    statusDetail = `Registro informado em ${deadlineDateLabel(input.dataSiape)}, dentro da janela preventiva da folha.`;
+                } else if (cutoffs.normalFinal && input.dataSiape <= cutoffs.normalFinal.date) {
+                    status = 'amber';
+                    statusLabel = 'No limite técnico da folha';
+                    statusDetail = 'O registro está após o corte preventivo, mas ainda dentro da atualização normal. Confirme processamento e retorno.';
+                } else if (cutoffs.homologationFinal && input.dataSiape <= cutoffs.homologationFinal.date) {
+                    status = 'amber';
+                    statusLabel = 'Somente como ajuste excepcional';
+                    statusDetail = 'A data cai na homologação. Use apenas se o módulo necessário estiver disponível e confirme o resultado da folha.';
+                } else {
+                    status = 'red';
+                    statusLabel = 'Fora da folha regular selecionada';
+                    statusDetail = 'O registro ultrapassa a homologação; use a próxima folha ou o procedimento excepcional autorizado.';
+                }
+            }
+            if (input.dataSiape && rule.legalDate && input.dataSiape > rule.legalDate) {
+                warnings.push(`O registro no SIAPE (${deadlineDateLabel(input.dataSiape)}) é posterior ao prazo legal calculado (${deadlineDateLabel(rule.legalDate)}).`);
+            }
+            if (plan && input.dataFato && cutoffs.homologationFinal?.date && input.dataFato > cutoffs.homologationFinal.date) {
+                warnings.push(`O fato ocorre depois da homologação desta folha (${deadlinePointLabel(cutoffs.homologationFinal)}). Em regra, não caberá na folha regular selecionada.`);
+            }
+            if (plan && input.pagamento && input.dataFato && cutoffs.s1200?.date && input.dataFato > cutoffs.s1200.date) {
+                warnings.push(`A janela de remuneração deste relatório termina em ${deadlinePointLabel(cutoffs.s1200)}, antes do fato informado. Verifique o relatório do ciclo seguinte.`);
+            }
+            if (plan && input.pagamento && input.dataFato && cutoffs.s1210?.date && input.dataFato > cutoffs.s1210.date) {
+                warnings.push(`A janela S-1210 importada termina em ${deadlinePointLabel(cutoffs.s1210)} e pode pertencer a pagamentos de ciclo anterior.`);
+            }
+            if (input.dataSiape && safePoint?.date && input.dataSiape === safePoint.date && safePoint.time) {
+                warnings.push(`A data coincide com o corte: conclua antes das ${safePoint.time} e confirme o retorno “Aceito”.`);
+            }
+            if (input.dataSiape) {
+                const [y, m, d] = input.dataSiape.split('-').map(Number);
+                if ([0, 6].includes(new Date(y, m - 1, d).getDay())) warnings.push('A data informada cai em fim de semana. Confirme a disponibilidade do SIAPE e use preventivamente o último dia útil anterior.');
+            }
+            return {
+                id:`prazo_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,
+                createdAt:new Date().toISOString(), input:{ ...input }, planReference:plan?.reference || '',
+                planSource:plan?.source || '', rule, cutoffs, status, statusLabel, statusDetail, warnings
+            };
+        }
+
+        function deadlinePeriodicCard({ code, title, internalPoint, legalDate = '', legalText = '', note = '' }) {
+            const safeDate = internalPoint?.date && legalDate ? (internalPoint.date < legalDate ? internalPoint.date : legalDate) : (internalPoint?.date || legalDate);
+            const safeSource = internalPoint?.date && (!legalDate || internalPoint.date <= legalDate) ? 'Calendário interno da folha' : 'Regra legal geral';
+            return `<article class="esocial-deadline-card"><div class="deadline-card-top"><span class="deadline-card-code">${escHtml(code)}</span><span class="deadline-card-kind">Evento periódico</span></div><h4>${escHtml(title)}</h4><div class="deadline-card-row"><span>Relatório da folha</span><strong>${deadlinePointLabel(internalPoint)}</strong></div><div class="deadline-card-row"><span>Regra legal</span><strong>${legalDate ? deadlineDateLabel(legalDate) : escHtml(legalText)}</strong></div><div class="deadline-safe-box"><span>Data segura indicada</span><strong>${safeDate ? deadlineDateLabel(safeDate) : escHtml(legalText)}</strong><small>${safeDate ? safeSource : 'Depende da data do pagamento'}</small></div>${note ? `<p class="deadline-card-note">${escHtml(note)}</p>` : ''}</article>`;
+        }
+
+        function deadlineNonPeriodicCard(code, title, reference, deadline, rule) {
+            return `<article class="esocial-deadline-card nonperiodic"><div class="deadline-card-top"><span class="deadline-card-code">${escHtml(code)}</span><span class="deadline-card-kind">Não periódico</span></div><h4>${escHtml(title)}</h4><div class="deadline-card-row"><span>Referência</span><strong>${escHtml(reference)}</strong></div><div class="deadline-safe-box"><span>Enviar até</span><strong>${escHtml(deadline)}</strong><small>O que ocorrer primeiro</small></div><p class="deadline-card-note">${escHtml(rule)}</p></article>`;
+        }
+
+        function renderDeadlineCalendarPanel() {
+            const container = document.getElementById('deadlineCalendarPanel');
+            if (!container) return;
+            const competencia = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}`;
+            const plan = getOperationalCalendar(competencia);
+            const cutoffs = deadlinePayrollCutoffs(plan);
+            const legalDate = deadlineGeneralDay15(competencia);
+            container.innerHTML = `<div class="deadline-panel-heading"><div><span class="eyebrow">PRAZOS E PREVENÇÃO</span><h2>Calendário de prazos eSocial</h2><p>Compara as datas do relatório da folha com a regra geral dos eventos e destaca a referência mais conservadora para a equipe.</p></div><div class="deadline-reference-chip"><span>Referência analisada</span><strong>${escHtml(plan?.reference || formatCompKey(competencia))}</strong></div></div>${plan ? '' : '<div class="central-import-note"><span>ℹ️</span><div><strong>Relatório não importado para esta competência.</strong> As regras gerais permanecem visíveis, mas os cortes internos dependem do PDF da folha.</div></div>'}<div class="deadline-legend"><span><i style="background:#2563eb"></i>Prazo interno da folha</span><span><i style="background:#0f766e"></i>Regra geral do evento</span><span><i style="background:#d97706"></i>Usar a data que ocorrer primeiro</span></div><div class="deadline-block"><div class="deadline-block-title"><h3>Eventos periódicos</h3><span>Devem respeitar também a sequência de fechamento.</span></div><div class="deadline-card-grid">${deadlinePeriodicCard({ code:'S-1200 · S-1202 · S-1207', title:'Remunerações e benefícios', internalPoint:cutoffs.s1200, legalDate, note:'Enviar antes do S-1299 aplicável. O relatório da folha pode antecipar o corte.' })}${deadlinePeriodicCard({ code:'S-1210', title:'Pagamentos de rendimentos do trabalho', internalPoint:cutoffs.s1210, legalText:'Dia 15 do mês seguinte ao pagamento', note:'A janela do relatório pode terminar antes do prazo legal.' })}${deadlinePeriodicCard({ code:'S-1299', title:'Fechamento dos eventos periódicos', internalPoint:cutoffs.s1299, legalDate, note:'O fechamento pressupõe que os eventos mensais aplicáveis já estejam transmitidos e aceitos.' })}</div></div><div class="deadline-block"><div class="deadline-block-title"><h3>Eventos não periódicos</h3><span>O prazo nasce do ingresso, alteração, afastamento ou desligamento.</span></div><div class="deadline-card-grid nonperiodic">${deadlineNonPeriodicCard('S-2200','Ingresso de servidor estatutário','Data da entrada em exercício','Dia 15 do mês seguinte','Ou antes de qualquer outro evento não periódico do servidor.')}${deadlineNonPeriodicCard('S-2200','Admissão de empregado ou contratado','Data de início da prestação','Dia útil anterior','O cadastro deve anteceder o início e os eventos de remuneração.')}${deadlineNonPeriodicCard('S-2205 · S-2206','Alterações cadastrais e contratuais','Data da alteração','Dia 15 seguinte','Quando afetar valores, enviar antes dos eventos mensais da folha.')}${deadlineNonPeriodicCard('S-2299 · S-2399','Desligamento, aposentadoria e estágio','Data e natureza do fato','Prazo específico','Use a Calculadora de Prazos para aplicar o vínculo e a data concreta.')}</div></div><div class="deadline-control-note"><strong>Controle de risco, não garantia contra multa.</strong> Considere o envio concluído somente após o retorno “Aceito”. Feriados fiscais, decisões judiciais e exceções precisam de conferência específica.</div><div class="deadline-calc-actions"><button class="btn btn-primary" onclick="navigatePublic('prazos')">Abrir Calculadora de Prazos</button></div>`;
+        }
+
+        function renderDeadlineReportSummary(plan) {
+            if (!plan) return '<div class="central-import-note"><span>ℹ️</span><div><strong>Sem relatório nesta competência.</strong> Importe o PDF para comparar o prazo legal com os cortes da folha.</div></div>';
+            const c = deadlinePayrollCutoffs(plan);
+            return `<div class="deadline-report-summary"><div><span>Corte preventivo</span><strong>${deadlinePointLabel(c.regularSafe)}</strong></div><div><span>Atualização normal</span><strong>${deadlinePointLabel(c.normalFinal)}</strong></div><div><span>Homologação</span><strong>${deadlinePointLabel(c.homologationFinal)}</strong></div><div><span>S-1200 / S-1202</span><strong>${deadlinePointLabel(c.s1200)}</strong></div><div><span>S-1210</span><strong>${deadlinePointLabel(c.s1210)}</strong></div><div><span>S-1299</span><strong>${deadlinePointLabel(c.s1299)}</strong></div></div>`;
+        }
+
+        function deadlineFlowHtml(events) {
+            return events.map((event, index) => `${index ? '<i>→</i>' : ''}<b>${escHtml(event)}</b>`).join('');
+        }
+
+        function renderDeadlineResult(result) {
+            if (!result) return '<div class="deadline-placeholder"><div><strong>Preencha os dados e clique em calcular</strong>O resultado mostrará os eventos, o prazo legal e a situação perante a folha importada.</div></div>';
+            const c = result.cutoffs;
+            const r = result.rule;
+            return `<div class="deadline-result-status ${result.status}"><span>Análise da competência ${escHtml(result.input.competencia)}</span><strong>${escHtml(result.statusLabel)}</strong><small>${escHtml(result.statusDetail)}</small></div><h3>${escHtml(r.title)}</h3><p class="deadline-calc-intro">${escHtml(DEADLINE_BONDS[result.input.vinculo] || result.input.vinculo)}${result.input.nome ? ` · ${escHtml(result.input.nome)}` : ''}</p><div class="deadline-event-flow">${deadlineFlowHtml(r.events)}</div><div class="deadline-result-list"><div class="deadline-result-row"><span>Prazo legal do fato</span><strong>${r.legalDate ? deadlineDateLabel(r.legalDate) : 'Depende do fato'} · ${escHtml(r.legalText)}</strong></div><div class="deadline-result-row"><span>Corte preventivo da folha</span><strong>${deadlinePointLabel(c.regularSafe)}</strong></div><div class="deadline-result-row"><span>Última atualização normal</span><strong>${deadlinePointLabel(c.normalFinal)}</strong></div><div class="deadline-result-row"><span>Homologação / ajustes</span><strong>${deadlinePointLabel(c.homologationFinal)}</strong></div>${result.input.pagamento ? `<div class="deadline-result-row"><span>Remuneração importada</span><strong>${deadlinePointLabel(c.s1200)}</strong></div><div class="deadline-result-row"><span>Pagamento S-1210</span><strong>${deadlinePointLabel(c.s1210)}</strong></div>` : ''}</div>${result.warnings.length ? `<div class="deadline-warnings">${result.warnings.map(warning => `<div class="deadline-warning">! ${escHtml(warning)}</div>`).join('')}</div>` : ''}<div class="deadline-explanation">${escHtml(r.explanation)}</div><div class="deadline-calc-actions"><button class="btn btn-primary" id="saveDeadlineAnalysis">Salvar esta análise</button></div>`;
+        }
+
+        function readDeadlineForm() {
+            return {
+                competencia:document.getElementById('deadlineCompetence')?.value || deadlineDraft.competencia,
+                nome:document.getElementById('deadlinePersonName')?.value.trim() || '',
+                natureza:document.getElementById('deadlineNature')?.value || 'contract_temp',
+                vinculo:document.getElementById('deadlineBond')?.value || 'temporary',
+                dataFato:document.getElementById('deadlineFactDate')?.value || '',
+                dataSiape:document.getElementById('deadlineSiapeDate')?.value || '',
+                pagamento:Boolean(document.getElementById('deadlinePayment')?.checked)
+            };
+        }
+
+        function renderDeadlineHistory() {
+            const rows = Array.isArray(state.deadlineRecords) ? state.deadlineRecords : [];
+            if (!rows.length) return '<div class="empty-state">Nenhuma análise salva. Os cálculos salvos também entram no backup JSON e na sincronização.</div>';
+            return `<table class="deadline-history-table"><thead><tr><th>Pessoa / fato</th><th>Competência</th><th>Eventos</th><th>Prazo legal</th><th>Enquadramento</th><th></th></tr></thead><tbody>${rows.map(item => `<tr><td><strong>${escHtml(item.input?.nome || 'Sem nome')}</strong><small>${escHtml(DEADLINE_NATURES[item.input?.natureza] || item.rule?.title || 'Análise')}</small></td><td>${escHtml(item.input?.competencia || '—')}</td><td>${escHtml((item.rule?.events || []).join(' → '))}</td><td><strong>${item.rule?.legalDate ? deadlineDateLabel(item.rule.legalDate) : '—'}</strong><small>${escHtml(item.rule?.legalText || '')}</small></td><td><span class="badge ${item.status === 'green' ? 'badge-green' : item.status === 'red' ? 'badge-red' : 'badge-yellow'}">${escHtml(item.statusLabel || 'Calculado')}</span></td><td><button class="btn btn-sm btn-outline" data-delete-deadline="${escHtml(item.id)}">Excluir</button></td></tr>`).join('')}</tbody></table>`;
+        }
+
+        function renderDeadlineCalculator() {
+            const container = document.getElementById('prazosContent');
+            if (!container) return;
+            const keys = Object.keys(state.operationalCalendars || {}).sort().reverse();
+            if (!deadlineDraft.competencia || (!state.operationalCalendars?.[deadlineDraft.competencia] && keys.length)) {
+                deadlineDraft.competencia = state.operationalCalendars?.[state.currentCompetencia] ? state.currentCompetencia : (keys[0] || state.currentCompetencia);
+            }
+            const plan = getOperationalCalendar(deadlineDraft.competencia);
+            container.innerHTML = `<div class="central-import-note"><span>◷</span><div><strong>A data mais segura é a que ocorrer primeiro.</strong> O prazo legal e o corte interno da folha são controles diferentes. Para gerar pagamento, o cadastro precisa estar processado a tempo e o evento deve retornar como “Aceito”.</div></div><div class="deadline-calc-layout"><section class="card deadline-calc-form"><h3>Dados do caso</h3><p class="deadline-calc-intro">Selecione uma competência com relatório importado e informe o fato funcional.</p><div class="deadline-report-select"><select id="deadlineCompetence">${keys.length ? keys.map(key => `<option value="${key}" ${key === deadlineDraft.competencia ? 'selected' : ''}>${formatCompKey(key)} · relatório importado</option>`).join('') : `<option value="${escHtml(deadlineDraft.competencia)}">${formatCompKey(deadlineDraft.competencia)} · sem relatório</option>`}</select><button class="btn btn-outline" onclick="document.getElementById('calendarReportInput').click()">Importar PDF</button></div>${renderDeadlineReportSummary(plan)}<div class="deadline-form-grid"><label class="wide"><span>Nome da pessoa (opcional)</span><input id="deadlinePersonName" value="${escHtml(deadlineDraft.nome)}" placeholder="Ex.: Maria da Silva"></label><label class="wide"><span>Tipo de ocorrência</span><select id="deadlineNature">${Object.entries(DEADLINE_NATURES).map(([value,label]) => `<option value="${value}" ${value === deadlineDraft.natureza ? 'selected' : ''}>${escHtml(label)}</option>`).join('')}</select></label><label class="wide"><span>Tipo de servidor / vínculo</span><select id="deadlineBond">${Object.entries(DEADLINE_BONDS).map(([value,label]) => `<option value="${value}" ${value === deadlineDraft.vinculo ? 'selected' : ''}>${escHtml(label)}</option>`).join('')}</select></label><label><span>Data do ingresso, desligamento ou fato</span><input type="date" id="deadlineFactDate" value="${escHtml(deadlineDraft.dataFato)}"></label><label><span>Data do registro no SIAPE</span><input type="date" id="deadlineSiapeDate" value="${escHtml(deadlineDraft.dataSiape)}"></label><label class="deadline-payment-option wide"><input type="checkbox" id="deadlinePayment" ${deadlineDraft.pagamento ? 'checked' : ''}>Este caso gera pagamento ou acerto financeiro na folha selecionada.</label></div><div class="deadline-calc-actions"><button class="btn btn-primary" id="calculateDeadlineButton">Calcular datas-limite</button><button class="btn btn-outline" id="clearDeadlineButton">Limpar formulário</button></div></section><section class="card deadline-calc-result">${renderDeadlineResult(currentDeadlineResult)}</section></div><section class="card deadline-history-card"><div class="card-header"><div><span class="eyebrow">HISTÓRICO</span><h3>Análises salvas</h3></div>${state.deadlineRecords?.length ? '<button class="btn btn-sm btn-danger" id="clearDeadlineHistory">Limpar histórico</button>' : ''}</div>${renderDeadlineHistory()}</section><div class="deadline-control-note"><strong>Aviso de uso:</strong> a calculadora é um controle operacional baseado nas regras gerais do MOS e no relatório importado. Ela ajusta fins de semana, mas não conhece feriados fiscais, decisões judiciais nem exceções específicas.</div>`;
+            document.getElementById('deadlineCompetence').onchange = () => {
+                deadlineDraft = readDeadlineForm();
+                currentDeadlineResult = null;
+                renderDeadlineCalculator();
+            };
+            document.getElementById('calculateDeadlineButton').onclick = () => {
+                deadlineDraft = readDeadlineForm();
+                if (!deadlineDraft.dataFato && deadlineDraft.natureza !== 'financial_adjustment') {
+                    alert('Informe a data do fato para calcular o prazo.');
+                    return;
+                }
+                currentDeadlineResult = buildDeadlineCalculation(deadlineDraft);
+                renderDeadlineCalculator();
+            };
+            document.getElementById('clearDeadlineButton').onclick = () => {
+                deadlineDraft = { competencia:deadlineDraft.competencia, nome:'', natureza:'contract_temp', vinculo:'temporary', dataFato:'', dataSiape:'', pagamento:true };
+                currentDeadlineResult = null;
+                renderDeadlineCalculator();
+            };
+            const saveButton = document.getElementById('saveDeadlineAnalysis');
+            if (saveButton) saveButton.onclick = () => {
+                if (!currentDeadlineResult) return;
+                if (!Array.isArray(state.deadlineRecords)) state.deadlineRecords = [];
+                state.deadlineRecords.unshift(JSON.parse(JSON.stringify(currentDeadlineResult)));
+                state.deadlineRecords = state.deadlineRecords.slice(0, 250);
+                scheduleSave();
+                showToast('Análise de prazo salva.');
+                renderDeadlineCalculator();
+            };
+            document.querySelectorAll('[data-delete-deadline]').forEach(button => button.onclick = () => {
+                state.deadlineRecords = (state.deadlineRecords || []).filter(item => item.id !== button.dataset.deleteDeadline);
+                scheduleSave();
+                renderDeadlineCalculator();
+            });
+            const clearHistory = document.getElementById('clearDeadlineHistory');
+            if (clearHistory) clearHistory.onclick = () => {
+                if (!confirm('Excluir todo o histórico de análises de prazo?')) return;
+                state.deadlineRecords = [];
+                scheduleSave();
+                renderDeadlineCalculator();
             };
         }
 
@@ -3967,6 +4395,9 @@
                 case 'calendario':
                     renderCalendar();
                     break;
+                case 'prazos':
+                    renderDeadlineCalculator();
+                    break;
                 case 'lepisma':
                     renderLepismaPage();
                     break;
@@ -3992,8 +4423,8 @@
 
         function getPageLabel(pageName) {
             const labels = {
-                dashboard: 'Visão Operacional', calendario: 'Calendário', timeline: 'Linha do Tempo',
-                central: 'Central eSocial', lepisma: 'Lepisma', polare: 'Relatório PolarE',
+                dashboard: 'Visão Operacional', calendario: 'Calendário Operacional', timeline: 'Linha do Tempo',
+                central: 'Central eSocial', prazos: 'Calculadora de Prazos', lepisma: 'Lepisma', polare: 'Relatório PolarE',
                 servidores: 'Cadastro de Servidores', planilha: 'Planilha da Equipe', chat: 'Conversa da Equipe', rubricas: 'Rubricas',
                 linksuteis: 'Links Úteis'
             };
@@ -5009,7 +5440,7 @@
                 setInterval(updateClock, 1000);
                 updateClock();
                 updateSyncIndicator('connected');
-                console.log('✅ Governança Operacional SIAPE + eSocial v5.4 iniciado.');
+                console.log('✅ Governança Operacional SIAPE + eSocial v5.5 iniciado.');
                 console.log('☁️ Firebase Firestore ativo. Sincronização em tempo real.');
                 console.log('👥 Múltiplos usuários simultâneos suportados.');
             } catch (e) {
@@ -5080,6 +5511,7 @@
             renderCentralEsocial();
             renderTimeline();
             renderCalendar();
+            renderDeadlineCalculator();
             renderPolareReport();
             renderServidores();
             renderTeamSheet();
@@ -5912,6 +6344,7 @@
             }
             grid.innerHTML = html;
             renderCalendarPdfDocument(plan, year, month);
+            renderDeadlineCalendarPanel();
         }
 
         function renderCalendarOverview(plan) {
@@ -6207,6 +6640,21 @@
             return [...snippet.matchAll(/\b\d{2}\/\d{2}\/\d{4}\b/g)].map(item => item[0]).slice(0, 2);
         }
 
+        function extractScheduleWindowNear(text, pattern) {
+            const match = text.match(pattern);
+            if (!match) return null;
+            const snippet = text.slice(match.index, match.index + 700);
+            const occurrences = [...snippet.matchAll(/(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})/g)].slice(0, 2);
+            if (!occurrences.length) return null;
+            const end = occurrences[1] || occurrences[0];
+            return {
+                startDate: dateKeyFromBR(occurrences[0][1]),
+                startTime: occurrences[0][2],
+                endDate: dateKeyFromBR(end[1]),
+                endTime: end[2]
+            };
+        }
+
         function parsePayrollReport(text) {
             const referenceMatch = text.match(/Referência\s*(\d{2})\/(\d{4})/i);
             if (!referenceMatch) throw new Error('Não foi possível identificar a referência do relatório.');
@@ -6219,6 +6667,17 @@
                 homologation: extractDateRangeNear(text, /Abertura do sistema para homologação do cálculo/i),
                 reports: extractDateRangeNear(text, /Disponibilização dos arquivos e relatórios da folha/i),
                 nextPayroll: extractDateRangeNear(text, /Abertura do sistema para atualização da próxima folha/i)
+            };
+            const schedule = {
+                updateWindow: extractScheduleWindowNear(text, /Abertura do sistema para atualização da folha/i),
+                demands: extractScheduleWindowNear(text, /Submissão de Demandas/i),
+                fileUpdate: extractScheduleWindowNear(text, /Envio de arquivos[^\n]{0,160}atualização(?: da)? folha/i),
+                financialFiles: extractScheduleWindowNear(text, /Arquivos[^\n]{0,160}movimentação financeira/i),
+                preCalc: extractScheduleWindowNear(text, /Fechamento do sistema para processamento do pré[ -]?cálculo da folha/i),
+                homologation: extractScheduleWindowNear(text, /Abertura do sistema para homologação do cálculo/i),
+                s1200: extractScheduleWindowNear(text, /Transmissão dos eventos S-1200/i),
+                s1210: extractScheduleWindowNear(text, /Transmissão do evento S-1210/i),
+                s1299: extractScheduleWindowNear(text, /Transmissão do evento S-1299/i)
             };
             if (!ranges.s1299[0]) throw new Error('Não foi encontrada a data do evento S-1299.');
             const s1299Date = dateKeyFromBR(ranges.s1299[0]);
@@ -6243,11 +6702,17 @@
                 sectorEnd,
                 lepismaStart,
                 reportDates: {
-                    s1200Start: dateKeyFromBR(ranges.s1200[0]), s1200End: dateKeyFromBR(ranges.s1200[1]),
-                    s1210Start: dateKeyFromBR(ranges.s1210[0]), s1210End: dateKeyFromBR(ranges.s1210[1]),
-                    s1299Date, preCalcStart: dateKeyFromBR(ranges.preCalc[0]),
-                    homologation: dateKeyFromBR(ranges.homologation[0]), reportsStart, nextPayroll
+                    s1200Start: schedule.s1200?.startDate || dateKeyFromBR(ranges.s1200[0]),
+                    s1200End: schedule.s1200?.endDate || dateKeyFromBR(ranges.s1200[1]),
+                    s1210Start: schedule.s1210?.startDate || dateKeyFromBR(ranges.s1210[0]),
+                    s1210End: schedule.s1210?.endDate || dateKeyFromBR(ranges.s1210[1]),
+                    s1299Date: schedule.s1299?.endDate || s1299Date,
+                    preCalcStart: schedule.preCalc?.startDate || dateKeyFromBR(ranges.preCalc[0]),
+                    homologation: schedule.homologation?.endDate || dateKeyFromBR(ranges.homologation[0]),
+                    reportsStart,
+                    nextPayroll
                 },
+                schedule,
                 milestones
             });
         }
@@ -6269,6 +6734,7 @@
 
         function showPayrollReportPreview(plan, filename) {
             window.pendingOperationalPlan = plan;
+            const deadlineCutoffs = deadlinePayrollCutoffs(plan);
             const overlay = document.getElementById('modalOverlay');
             const content = document.getElementById('modalContent');
             content.innerHTML = `
@@ -6280,8 +6746,14 @@
                     <div><span>eSocial até</span><strong>${formatDateBR(plan.rules.operationalCutoff)}</strong></div>
                     <div><span>Atuação nos setores</span><strong>${formatDateBR(plan.rules.sectorStart)} a ${formatDateBR(plan.rules.sectorEnd)}</strong></div>
                     <div><span>Retorno ao eSocial</span><strong>${formatDateBR(plan.rules.lepismaStart)}</strong></div>
+                    <div><span>Corte preventivo da folha</span><strong>${deadlinePointLabel(deadlineCutoffs.regularSafe)}</strong></div>
+                    <div><span>Atualização normal até</span><strong>${deadlinePointLabel(deadlineCutoffs.normalFinal)}</strong></div>
+                    <div><span>Homologação até</span><strong>${deadlinePointLabel(deadlineCutoffs.homologationFinal)}</strong></div>
+                    <div><span>S-1200 / S-1202 até</span><strong>${deadlinePointLabel(deadlineCutoffs.s1200)}</strong></div>
+                    <div><span>S-1210 até</span><strong>${deadlinePointLabel(deadlineCutoffs.s1210)}</strong></div>
+                    <div><span>S-1299 até</span><strong>${deadlinePointLabel(deadlineCutoffs.s1299)}</strong></div>
                 </div>
-                <div class="report-rule-note"><strong>Regra aplicada:</strong> o dia do S-1299 às 07h já é considerado disponível para atuação nos setores, pois o expediente começa às 08h.</div>
+                <div class="report-rule-note"><strong>Regra aplicada:</strong> o calendário operacional e o calendário de prazos usarão as janelas e os horários identificados no relatório. A data segura é sempre a que ocorrer primeiro entre o prazo legal e o corte interno da folha.</div>
                 <div class="modal-actions"><button class="btn btn-outline" onclick="closeModalDirect()">Cancelar</button><button class="btn btn-primary" onclick="confirmPayrollReportImport()">Confirmar e gerar calendário</button></div>`;
             overlay.style.display = 'flex';
         }
@@ -6290,6 +6762,8 @@
             if (!window.pendingOperationalPlan) return;
             const plan = window.pendingOperationalPlan;
             window.pendingOperationalPlan = null;
+            deadlineDraft.competencia = plan.competencia;
+            currentDeadlineResult = null;
             window.closeModalDirect();
             applyOperationalPlan(plan);
             navigateTo('calendario');
@@ -8199,7 +8673,7 @@
             console.log('☁️ Firebase Firestore · Múltiplas competências · Sincronização em tempo real');
             console.log('👥 Múltiplos usuários simultâneos suportados.');
             console.log('💡 Ctrl+S para salvar manualmente.');
-            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Cadastro de Servidores · Rubricas · Links Úteis v5.4 ativos.');
+            console.log('📁 Identificação de acesso · Presença por pessoa · Conversa da Equipe compatível com GitHub · Aviso discreto de mensagens · Links e arquivos compartilhados por URL · Consumo otimizado do Firebase · Emojis, figurinhas e notificações · Histórico auditável · Minha fila · Fechamentos PolarE · Planilha da Equipe · Controle Lepisma · Central eSocial S-1210 · Calendário e Calculadora de Prazos · Cadastro de Servidores · Rubricas · Links Úteis v5.5 ativos.');
             console.log('🔗 Coluna Link substituiu a coluna Acesso na tabela Lepisma.');
         });
     </script>
