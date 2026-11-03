@@ -2621,7 +2621,7 @@
                 </div>
                 <div class="central-kpis" id="centralKpis"></div>
                 <div class="card">
-                    <div class="central-import-note"><span>ℹ️</span><div><strong>Leitura automática do relatório do eSocial.</strong> O sistema considera somente eventos S-1210 rejeitados ou retidos, separa os quadros pelo mês da Data/Hora de Criação e distribui os novos registros de forma aleatória e equilibrada entre os servidores ativos no cadastro.</div></div>
+                    <div class="central-import-note"><span>ℹ️</span><div><strong>Leitura automática do relatório do eSocial.</strong> O sistema considera somente eventos S-1210 rejeitados ou retidos, organiza os quadros pelo mês de referência escolhido na importação e distribui os novos registros de forma aleatória e equilibrada entre os servidores ativos no cadastro.</div></div>
                     <div class="central-toolbar">
                         <div class="central-filters">
                             <input type="text" class="search-box" id="centralSearch" placeholder="Buscar ID, CPF, nome ou observação" oninput="renderCentralEsocial()" style="width:260px;">
@@ -2736,7 +2736,7 @@
                         <div class="polare-filter"><label for="polareServer">Servidor responsável</label><select id="polareServer" onchange="renderPolareReport()"><option value="">Todos os servidores</option></select></div>
                         <button class="btn btn-sm btn-outline" onclick="resetPolareFilters()">Mês atual e todos</button>
                     </div>
-                    <div class="central-import-note" style="margin-top:12px;margin-bottom:0;"><span>ℹ️</span><div>Para o <strong>Lepisma</strong>, o mês considera a Data de Saída. Para a <strong>Central eSocial</strong>, considera o mês do quadro em que o evento está registrado. No detalhamento, o Lepisma mostra o número do processo e a Central mostra o ID do evento.</div></div>
+                    <div class="central-import-note" style="margin-top:12px;margin-bottom:0;"><span>ℹ️</span><div>Para o <strong>Lepisma</strong>, o mês considera a Data de Saída. Para a <strong>Central eSocial</strong>, considera o mês de inclusão informado na importação. No detalhamento, o Lepisma mostra o número do processo e a Central mostra o ID do evento.</div></div>
                 </div>
                 <div class="polare-kpis" id="polareKpis"></div>
                 <div class="polare-layout">
@@ -5809,12 +5809,13 @@
                         : '';
                     return `<tr>
                         <td><span class="event-id">${escHtml(item.idEvento || 'ID não informado')}</span><span class="event-origin ${item._type}">${item._type === 'rejeicao' ? 'Rejeitado' : 'Retido'}</span></td>
+                        <td>${formatCompKey(centralInclusionMonth(item, compKey))}</td>
                         <td><span class="server-data">${escHtml(item.cpf || '—')}</span></td>
                         <td><span class="server-data"><strong>${escHtml(item.nome || '—')}</strong></span></td>
                         <td><select onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'responsavel',this.value)">${responsibleOptions(item.responsavel)}</select></td>
                         <td><div class="situation-stack"><select class="situation-select ${centralSituationClass(currentSituation)}" onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'situacao',this.value)">${situationOptions}</select>${otherInput}</div></td>
                         <td><textarea class="central-observation" onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'obs',this.value)" placeholder="Escreva uma observação sobre o evento">${escHtml(item.obs || '')}</textarea></td>
-                        <td><button class="btn btn-sm btn-outline" onclick="openCentralHistory('${encodeURIComponent(item.idEvento || centralActivityIdentity(item, compKey))}','${compKey}')">Ver histórico</button></td>
+                        <td><button class="btn btn-sm btn-outline" onclick="openCentralHistory('${encodeURIComponent(item.idEvento || centralActivityIdentity(item, compKey))}','${compKey}')">Ver histórico</button> <button class="btn btn-sm btn-outline" onclick="deleteCentralCase('${compKey}','${item._arrName}',${item._idx},this.dataset.event)" data-event="${escHtml(item.idEvento || centralActivityIdentity(item, compKey))}">Excluir</button></td>
                     </tr>`;
                 }).join('');
                 return `<section class="monthly-board">
@@ -5822,7 +5823,7 @@
                         <div class="monthly-board-title"><strong>${formatMonthBoardTitle(compKey)}</strong><span>${rows.length} evento${rows.length === 1 ? '' : 's'} S-1210</span></div>
                         <span class="competence-lock${closed ? ' closed' : ''}">${closed ? '🔒 Mês encerrado' : '🔓 Mês aberto'}</span>
                     </div>
-                    <div class="table-wrap"><table><thead><tr><th>ID Evento</th><th>CPF Servidor</th><th>Nome do Servidor</th><th>Servidor Responsável</th><th>Situação</th><th>Observação</th><th>Histórico</th></tr></thead><tbody>${body}</tbody></table></div>
+                    <div class="table-wrap"><table><thead><tr><th>ID Evento</th><th>Mês de inclusão</th><th>CPF Servidor</th><th>Nome do Servidor</th><th>Servidor Responsável</th><th>Situação</th><th>Observação</th><th>Ações</th></tr></thead><tbody>${body}</tbody></table></div>
                 </section>`;
             }).join('') || '<div class="central-empty">Nenhum evento S-1210 encontrado com os filtros atuais. Importe a planilha gerada pelo eSocial para iniciar o tratamento.</div>';
         }
@@ -5928,10 +5929,18 @@
             overlay.style.display = 'flex';
         };
 
-        window.deleteCentralCase = function(compKey, arrName, idx) {
-            if (!ensureCompetenciaWritable(compKey)) return;
-            if (!confirm('Remover este evento da competência?')) return;
-            getCentralCaseArray(compKey, arrName)?.splice(idx, 1);
+        window.deleteCentralCase = function(compKey, arrName, idx, expectedId) {
+            const rows = getCentralCaseArray(compKey, arrName);
+            const item = rows?.[idx];
+            if (!item || String(item.idEvento || centralActivityIdentity(item, compKey)) !== expectedId) {
+                renderCentralEsocial();
+                return;
+            }
+            if (!confirm(`Excluir o evento ${expectedId} da referência ${formatCompKey(compKey)}?`)) return;
+            rows.splice(idx, 1);
+            const comp = ensureCompetenciaData(compKey);
+            if (comp.historicoEntry) comp.historicoEntry[arrName] = rows.length;
+            recordAuditChange({ source: 'Central eSocial', recordId: expectedId, competencia: compKey, field: 'Exclusão de evento', oldValue: item.nome || expectedId });
             scheduleSave(); renderCentralEsocial(); updateKPIs(); renderDashboardDailyWork(); renderDashboardTeam(); renderDashboardMyQueue(); renderAlerts(); renderPolareReport();
         };
 
@@ -6058,7 +6067,7 @@
                 const rej=parsed.filter(x=>x.type==='rejeicao').length, ret=parsed.filter(x=>x.type==='retido').length;
                 const months=[...new Set(parsed.map(x=>x.competencia))].sort().reverse();
                 const overlay=document.getElementById('modalOverlay'), content=document.getElementById('modalContent');
-                content.innerHTML=`<span class="eyebrow">IMPORTAÇÃO S-1210</span><h3>Conferir eventos do eSocial</h3><p class="modal-intro">Arquivo: <strong>${escHtml(file.name)}</strong></p><div class="report-preview-grid"><div><span>Total identificado</span><strong>${parsed.length}</strong></div><div><span>Rejeitados</span><strong>${rej}</strong></div><div><span>Retidos</span><strong>${ret}</strong></div><div><span>Meses</span><strong>${months.length}</strong></div></div><div class="import-preview-list">${parsed.slice(0,12).map(x=>`<div class="import-preview-item"><span>${x.type==='rejeicao'?'Rejeitado':'Retido'}</span><span>${escHtml(x.cpf||'Sem CPF')}</span><strong>${escHtml(x.nome||'Sem nome')}</strong><span>${formatCompKey(x.competencia)}</span></div>`).join('')}</div><p class="modal-intro" style="margin-top:9px;">Os registros serão separados por mês. Novos eventos receberão responsável automaticamente; eventos já existentes manterão a situação e a observação registradas.</p><div class="modal-actions"><button class="btn btn-outline" onclick="closeModalDirect()">Cancelar</button><button class="btn btn-primary" onclick="confirmEsocialImport()">Confirmar importação</button></div>`;
+                content.innerHTML=`<span class="eyebrow">IMPORTAÇÃO S-1210</span><h3>Conferir eventos do eSocial</h3><p class="modal-intro">Arquivo: <strong>${escHtml(file.name)}</strong></p><div class="report-preview-grid"><div><span>Total identificado</span><strong>${parsed.length}</strong></div><div><span>Rejeitados</span><strong>${rej}</strong></div><div><span>Retidos</span><strong>${ret}</strong></div></div><div class="report-preview-grid"><label>Mês de inclusão (PolarE)<input required id="importInclusion" type="month" value="${getLocalDateKey().slice(0,7)}"></label><label>Mês de referência da planilha<input required id="importReference" type="month" value="${months.length === 1 ? escHtml(months[0]) : ''}"></label></div><div class="import-preview-list">${parsed.slice(0,12).map(x=>`<div class="import-preview-item"><span>${x.type==='rejeicao'?'Rejeitado':'Retido'}</span><span>${escHtml(x.cpf||'Sem CPF')}</span><strong>${escHtml(x.nome||'Sem nome')}</strong><span>${escHtml(x.dataCriacao)}</span></div>`).join('')}</div><p class="modal-intro" style="margin-top:9px;">A referência escolhida vale para toda a planilha. Eventos já cadastrados nessa referência mantêm o mês da inclusão original. Novos eventos receberão responsável automaticamente; eventos já existentes manterão a situação e a observação registradas.</p><div class="modal-actions"><button class="btn btn-outline" onclick="closeModalDirect()">Cancelar</button><button class="btn btn-primary" onclick="confirmEsocialImport()">Confirmar importação</button></div>`;
                 overlay.style.display='flex';
             } catch(err) { console.error(err); alert('Não foi possível importar o arquivo. '+err.message); }
         };
@@ -6085,18 +6094,21 @@
 
         window.confirmEsocialImport = function() {
             const payload=window.pendingEsocialImport; if(!payload) return;
-            const lockedMonths=[...new Set(payload.parsed.map(x=>x.competencia))].filter(isCompetenciaClosed);
-            if(lockedMonths.length){
-                alert('Não foi possível importar porque estes meses estão encerrados: '+lockedMonths.map(formatCompKey).join(', ')+'. Reabra-os no Painel Gerencial antes de importar.');
+            const reference = document.getElementById('importReference').value;
+            const inclusion = document.getElementById('importInclusion').value;
+            const validMonth = /^\d{4}-(0[1-9]|1[0-2])$/;
+            if (!validMonth.test(reference) || !validMonth.test(inclusion)) {
+                alert('Informe o mês de inclusão e o mês de referência da planilha.');
                 return;
             }
+            if (!ensureCompetenciaWritable(reference)) return;
             const currentData=ensureCompetenciaData(state.currentCompetencia);
             currentData.rejeicoes=state.rejeicoes;
             currentData.retidos=state.retidos;
             let added=0, updated=0;
             const countsByMonth={};
             payload.parsed.forEach(item=>{
-                const comp=ensureCompetenciaData(item.competencia);
+                const comp=ensureCompetenciaData(reference);
                 const arrName=item.type==='rejeicao'?'rejeicoes':'retidos';
                 const arr=comp[arrName] || (comp[arrName]=[]);
                 const otherArrName=arrName==='rejeicoes'?'retidos':'rejeicoes';
@@ -6117,10 +6129,11 @@
                     existing.nome=item.nome||existing.nome;
                     existing.evento='S-1210';
                     existing.dataCriacao=item.dataCriacao||existing.dataCriacao;
-                    existing.competencia=item.competencia;
-                    if(!existing.responsavel) existing.responsavel=getBalancedRandomAssignee(item.competencia,countsByMonth);
+                    existing.competencia=reference;
+                    if(!existing.responsavel) existing.responsavel=getBalancedRandomAssignee(reference,countsByMonth);
                     if(!CENTRAL_SITUATIONS.includes(existing.situacao)) existing.situacao='';
                     existing.status=situationToLegacyStatus(existing.situacao);
+                    existing.mesInclusao = centralInclusionMonth(existing, reference);
                     existing.importedAt=new Date().toISOString();
                     updated++;
                 } else {
@@ -6133,20 +6146,21 @@
                         status:'pendente',
                         situacao:'',
                         situacaoOutro:'',
-                        responsavel:getBalancedRandomAssignee(item.competencia,countsByMonth),
-                        competencia:item.competencia,
+                        responsavel:getBalancedRandomAssignee(reference,countsByMonth),
+                        competencia:reference,
+                        mesInclusao:inclusion,
                         obs:'',
                         importedAt:new Date().toISOString()
                     });
                     added++;
                 }
             });
-            [...new Set(payload.parsed.map(item=>item.competencia))].forEach(compKey=>{
-                const comp=ensureCompetenciaData(compKey);
+            {
+                const comp=ensureCompetenciaData(reference);
                 if(!comp.historicoEntry) comp.historicoEntry={ rejeicoes:0, retidos:0, retificacoes:0, multasDCTF:0, s1299Reabertos:0, vinculosReg:0, admissoes:0, desligamentos:0 };
                 comp.historicoEntry.rejeicoes=(comp.rejeicoes||[]).length;
                 comp.historicoEntry.retidos=(comp.retidos||[]).length;
-            });
+            }
             const refreshedCurrent=ensureCompetenciaData(state.currentCompetencia);
             state.rejeicoes=refreshedCurrent.rejeicoes || [];
             state.retidos=refreshedCurrent.retidos || [];
@@ -6154,7 +6168,7 @@
             closeModalDirect();
             populateCompetenciaSelect();
             scheduleSave();
-            recordAuditChange({ source: 'Central eSocial', recordId: payload.filename || 'Importação S-1210', field: 'Importação de planilha', detail: `${added} eventos novos e ${updated} atualizados em ${new Set(payload.parsed.map(item => item.competencia)).size} mês(es).` });
+            recordAuditChange({ source: 'Central eSocial', recordId: payload.filename || 'Importação S-1210', field: 'Importação de planilha', detail: `${added} eventos novos e ${updated} atualizados na referência ${formatCompKey(reference)}. Inclusão dos novos eventos: ${formatCompKey(inclusion)}.` });
             renderAll();
             showToast(`Importação concluída: ${added} novos · ${updated} atualizados`);
         };
@@ -7824,6 +7838,12 @@
             return changed;
         }
 
+        function centralInclusionMonth(item, reference) {
+            if (item.mesInclusao) return item.mesInclusao;
+            const imported = new Date(item.importedAt || '');
+            return Number.isNaN(imported.getTime()) ? reference : getLocalDateKey(imported).slice(0, 7);
+        }
+
         function getPolareActivities() {
             const lepisma = (Array.isArray(state.lepismaHistorico) ? state.lepismaHistorico : []).map(item => ({
                 data: activityDateKey(item.data),
@@ -7834,28 +7854,11 @@
                 pessoa: item.interessado || '',
                 detalhe: item.resumo || item.observacao || 'Processo despachado no Lepisma'
             }));
-            const esocialHistory = (Array.isArray(state.esocialHistorico) ? state.esocialHistorico : []).map(item => {
-                const completionDate = activityDateKey(item.data || item.registradoEm, item.competenciaOrigem);
-                const centralMonth = /^\d{4}-\d{2}$/.test(String(item.competenciaOrigem || '')) ? item.competenciaOrigem : completionDate.slice(0,7);
-                const dateKey = centralMonth ? `${centralMonth}-01` : completionDate;
-                return {
-                    data: dateKey,
-                    mes: centralMonth,
-                    responsavel: resolveServerName(item.responsavel),
-                    tipo: item.situacao,
-                    identificacao: item.idEvento || 'S-1210',
-                    pessoa: item.nome || item.cpf || '',
-                    detalhe: item.situacao === 'Aceito' ? 'Evento S-1210 aceito' : 'Evento S-1210 dispensado automaticamente'
-                };
-            });
-            const historicalOutcomes = new Set((state.esocialHistorico || []).map(item => `${item.identidade}|${item.situacao}`));
-            const esocialLegacy = getCentralCasesAllMonths().filter(item => {
-                const situation = getCentralSituation(item);
-                if (!['Aceito','Dispensado Automaticamente'].includes(situation)) return false;
-                return !historicalOutcomes.has(`${centralActivityIdentity(item, item._competencia)}|${situation}`);
-            }).map(item => {
-                const centralMonth = /^\d{4}-\d{2}$/.test(String(item._competencia || '')) ? item._competencia : competenciaFromEventDate(item.dataCriacao);
-                const dateKey = activityDateKey(item.dataCriacao, centralMonth) || (centralMonth ? `${centralMonth}-01` : '');
+            const esocial = getCentralCasesAllMonths().filter(item =>
+                ['Aceito', 'Dispensado Automaticamente'].includes(getCentralSituation(item))
+            ).map(item => {
+                const centralMonth = centralInclusionMonth(item, item._competencia);
+                const dateKey = activityDateKey(item.situacaoAtualizadaEm || item.importedAt, centralMonth);
                 const situation = getCentralSituation(item);
                 return {
                     data: dateKey,
@@ -7867,7 +7870,7 @@
                     detalhe: situation === 'Aceito' ? 'Evento S-1210 aceito' : 'Evento S-1210 dispensado automaticamente'
                 };
             });
-            return [...lepisma, ...esocialHistory, ...esocialLegacy].filter(item => item.data && item.responsavel);
+            return [...lepisma, ...esocial].filter(item => item.data && item.responsavel);
         }
 
         function populatePolareFilters(activities) {
