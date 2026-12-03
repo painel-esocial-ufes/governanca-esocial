@@ -2033,10 +2033,16 @@
 
 
         /* ========== CENTRAL eSOCIAL / v5.5 ========== */
-        .central-toolbar { display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; }
-        .central-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-        .central-filters select { padding:8px 10px; border-radius:7px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:11px; }
-        .central-kpis { display:grid; grid-template-columns:repeat(6,minmax(130px,1fr)); gap:10px; margin-bottom:16px; }
+        .central-filter-panel { display:grid; gap:12px; }
+        .central-filters { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; }
+        .central-period-filters { padding:11px 12px; border:1px solid var(--info-light); border-radius:8px; background:var(--info-bg); }
+        .central-filter { display:grid; flex:1 1 155px; gap:5px; min-width:0; }
+        .central-period-filters .central-filter { flex-basis:215px; }
+        .central-filter-search { flex:2 1 230px; }
+        .central-filter label { color:var(--text2); font-size:11px; font-weight:700; }
+        .central-filter input,.central-filter select { width:100%; min-width:0; min-height:36px; padding:7px 10px; border:1px solid var(--border); border-radius:7px; background:var(--surface); color:var(--text); font:inherit; font-size:12px; }
+        .central-filters > .btn { min-height:36px; }
+        .central-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; margin-bottom:16px; }
         .central-kpi { border:1px solid var(--border); border-top:3px solid #70869a; background:var(--surface); border-radius:9px; padding:13px 14px; }
         .central-kpi span,.central-kpi strong,.central-kpi small { display:block; }
         .central-kpi span { color:var(--text3); text-transform:uppercase; font-size:8px; font-weight:800; letter-spacing:.6px; }
@@ -2051,7 +2057,7 @@
         .case-retido { background:#fff7e6; color:#9a5a00; }
         .case-solution { max-width:260px; white-space:normal; line-height:1.3; color:var(--text2); font-size:10px; }
         .known-solution { display:block; margin-top:3px; padding:4px 5px; border-radius:4px; background:#eef8f3; color:#17643d; font-size:8.5px; line-height:1.25; }
-        .competence-lock { display:inline-flex; align-items:center; gap:5px; padding:5px 8px; border-radius:6px; font-size:10px; font-weight:800; background:#f2f4f7; color:#475467; }
+        .competence-lock { display:inline-flex; align-items:center; gap:5px; padding:5px 8px; border-radius:6px; font-size:10px; font-weight:800; background:var(--surface3); color:var(--text2); }
         .competence-lock.closed { background:#fff1f1; color:#a51d1d; }
         .daily-work-grid { display:grid; grid-template-columns:1.3fr repeat(4,minmax(115px,.55fr)); gap:9px; align-items:stretch; }
         .daily-work-main { padding:14px; border-radius:8px; background:#f5f9fc; border:1px solid #dce7ef; }
@@ -2072,25 +2078,34 @@
         .import-preview-item:last-child { border-bottom:0; }
         .central-import-note { display:flex; align-items:flex-start; gap:9px; margin-bottom:14px; padding:11px 13px; border:1px solid var(--info-light); border-radius:8px; background:var(--info-bg); color:var(--text2); font-size:10px; line-height:1.45; }
         .central-import-note strong { color:var(--text); }
-        .monthly-board { margin-top:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); overflow:hidden; box-shadow:var(--shadow-sm); }
-        .monthly-board:first-child { margin-top:0; }
-        .monthly-board-header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 15px; border-bottom:1px solid var(--border); background:var(--surface2); }
-        .monthly-board-title { display:flex; align-items:center; gap:9px; }
-        .monthly-board-title strong { font-size:14px; }
-        .monthly-board-title span { color:var(--text3); font-size:10px; }
-        .monthly-board .table-wrap { margin:0; max-height:none; }
-        .monthly-board table { min-width:1120px; }
-        .monthly-board th:nth-child(1) { width:245px; }
-        .monthly-board th:nth-child(2) { width:135px; }
-        .monthly-board th:nth-child(3) { width:225px; }
-        .monthly-board th:nth-child(4) { width:145px; }
-        .monthly-board th:nth-child(5) { width:220px; }
+        #centralMonthlyBoards { display:grid; gap:16px; }
+        .monthly-board { min-width:0; border:1px solid var(--border); border-radius:10px; background:var(--surface); overflow:hidden; box-shadow:var(--shadow-sm); }
+        .monthly-board-header,.central-reference-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 14px; }
+        .monthly-board-header { padding:13px 16px; border-bottom:1px solid var(--border); border-left:4px solid var(--border); background:var(--surface2); }
+        .monthly-board.is-current > .monthly-board-header { border-left-color:var(--accent); background:var(--info-bg); }
+        .monthly-board-header h3 { font-size:18px; line-height:1.3; }
+        .monthly-board-label { display:block; color:var(--text2); font-size:10px; font-weight:700; }
+        .monthly-board-count { color:var(--text2); font-size:11px; font-weight:600; }
+        .central-reference-board { margin:12px; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+        .central-reference-header { padding:9px 12px; border-bottom:1px solid var(--border); background:var(--surface2); }
+        .central-reference-header h4 { font-size:14px; }
+        .central-reference-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+        .central-reference-board .table-wrap { margin:0; border:0; border-radius:0; }
+        .central-reference-board table { min-width:904px; table-layout:fixed; }
+        .central-reference-board th,.central-reference-board td { padding:8px 9px; white-space:normal; }
+        .central-reference-board th:nth-child(1) { width:18%; }
+        .central-reference-board th:nth-child(2) { width:18%; }
+        .central-reference-board th:nth-child(3) { width:13%; }
+        .central-reference-board th:nth-child(4) { width:22.5%; }
+        .central-reference-board th:nth-child(6) { width:104px; }
         .event-id { display:block; font-family:var(--font-mono); font-size:9px; line-height:1.35; overflow-wrap:anywhere; color:var(--text); }
         .event-origin { display:inline-flex; margin-top:5px; padding:2px 6px; border-radius:4px; font-size:8px; font-weight:800; text-transform:uppercase; }
         .event-origin.rejeicao { background:#fff0f0; color:#b42318; }
         .event-origin.retido { background:#fff7e6; color:#9a5a00; }
-        .server-data { display:block; line-height:1.35; color:var(--text); }
-        .situation-stack { display:grid; gap:6px; min-width:205px; }
+        .server-data { display:block; line-height:1.35; color:var(--text); overflow-wrap:anywhere; }
+        .central-server-cpf { display:block; margin-top:3px; color:var(--text3); font-size:11px; }
+        .central-reference-board .event-id { font-size:10px; }
+        .situation-stack { display:grid; gap:6px; min-width:0; }
         .situation-stack input { width:100%; }
         .situation-select { font-weight:800; transition:background .15s ease,color .15s ease,border-color .15s ease; }
         .situation-select.situation-success { background:#eaf8f0; border-color:#86d3aa; color:#116b42; }
@@ -2100,7 +2115,9 @@
         .situation-select option.situation-success { color:#116b42; }
         .situation-select option.situation-resent { color:#9a5200; }
         .situation-select option.situation-rejected { color:#a51d1d; }
-        .central-observation { min-width:270px; min-height:52px; resize:vertical; }
+        .central-observation { display:block; min-height:52px; height:52px; resize:vertical; }
+        .central-actions { display:flex; flex-direction:column; align-items:flex-start; gap:5px; }
+        .central-actions .btn { padding:5px 7px; white-space:nowrap; }
         .central-empty { padding:28px; text-align:center; color:var(--text3); border:1px dashed var(--border); border-radius:9px; background:var(--surface2); }
         .polare-filters { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
         .polare-filter { display:grid; gap:5px; min-width:190px; }
@@ -2342,9 +2359,9 @@
         body.dark-mode .team-sheet-formatbar { background:#172b3b; }
         body.dark-mode .team-sheet-cell.is-range { background:#17364c; }
         body.dark-mode .team-sheet-tabsbar { background:#172b3b; }
-        @media (max-width:1200px) { .central-kpis,.dashboard-source-grid { grid-template-columns:repeat(3,1fr); } .daily-work-grid { grid-template-columns:repeat(2,1fr); } .daily-work-main { grid-column:1/-1; } }
+        @media (max-width:1200px) { .dashboard-source-grid { grid-template-columns:repeat(3,1fr); } .daily-work-grid { grid-template-columns:repeat(2,1fr); } .daily-work-main { grid-column:1/-1; } }
         @media (max-width:900px) { .polare-layout,.dashboard-work-grid { grid-template-columns:1fr; } .polare-kpis { grid-template-columns:repeat(2,1fr); } .chat-shell { grid-template-columns:220px minmax(0,1fr); } }
-        @media (max-width:700px) { .central-kpis,.daily-work-grid,.polare-kpis,.useful-links-grid,.my-work-summary { grid-template-columns:1fr; } .import-preview-item { grid-template-columns:1fr; } .monthly-board-header { align-items:flex-start; flex-direction:column; } .staff-form { grid-template-columns:1fr; } .staff-row,.closure-row { align-items:flex-start; flex-direction:column; } .course-row { grid-template-columns:52px minmax(0,1fr); } .course-row .reference-link-btn { grid-column:1/-1; width:100%; } .reference-intro { align-items:flex-start; } .team-sheet-toolbar { align-items:flex-start; flex-direction:column; } .team-sheet-toolbar-actions { width:100%; } .team-sheet-toolbar-actions .btn { flex:1; } .chat-shell { grid-template-columns:1fr; } .chat-sidebar { max-height:230px; border-right:0; border-bottom:1px solid var(--border); } .chat-contact-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .chat-contact-section { grid-column:1/-1; } .chat-messages { max-height:48vh; } .chat-message { max-width:88%; } .chat-heading-actions { justify-content:flex-start; } .chat-emoji-grid { grid-template-columns:repeat(7,1fr); } .chat-top-alert-label { display:none; } }
+        @media (max-width:700px) { .daily-work-grid,.polare-kpis,.useful-links-grid,.my-work-summary { grid-template-columns:1fr; } .import-preview-item { grid-template-columns:1fr; } .staff-form { grid-template-columns:1fr; } .staff-row,.closure-row { align-items:flex-start; flex-direction:column; } .course-row { grid-template-columns:52px minmax(0,1fr); } .course-row .reference-link-btn { grid-column:1/-1; width:100%; } .reference-intro { align-items:flex-start; } .team-sheet-toolbar { align-items:flex-start; flex-direction:column; } .team-sheet-toolbar-actions { width:100%; } .team-sheet-toolbar-actions .btn { flex:1; } .chat-shell { grid-template-columns:1fr; } .chat-sidebar { max-height:230px; border-right:0; border-bottom:1px solid var(--border); } .chat-contact-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .chat-contact-section { grid-column:1/-1; } .chat-messages { max-height:48vh; } .chat-message { max-width:88%; } .chat-heading-actions { justify-content:flex-start; } .chat-emoji-grid { grid-template-columns:repeat(7,1fr); } .chat-top-alert-label { display:none; } }
 
         /* ========== CALENDÁRIO E CALCULADORA DE PRAZOS eSOCIAL ========== */
         .esocial-deadline-panel { margin-top:16px; padding:22px; overflow:hidden; }
@@ -2612,28 +2629,42 @@
                     <div>
                         <span class="eyebrow">TRATAMENTO MENSAL</span>
                         <h2>Central eSocial</h2>
-                        <p>Importação e distribuição mensal dos eventos S-1210 rejeitados ou retidos.</p>
+                        <p>Acompanhe os eventos S-1210 rejeitados e retidos por mês no PolarE e por competência do eSocial.</p>
                     </div>
                     <div class="page-heading-actions">
                         <input type="file" id="esocialImportInput" accept=".xlsx,.xls,.csv" hidden onchange="handleEsocialImport(event)">
                         <button class="btn btn-primary" onclick="document.getElementById('esocialImportInput').click()">Importar planilha S-1210</button>
                     </div>
                 </div>
-                <div class="central-kpis" id="centralKpis"></div>
-                <div class="card">
-                    <div class="central-import-note"><span>ℹ️</span><div><strong>Leitura automática do relatório do eSocial.</strong> O sistema considera somente eventos S-1210 rejeitados ou retidos, organiza os quadros pelo mês de referência escolhido na importação e distribui os novos registros de forma aleatória e equilibrada entre os servidores ativos no cadastro.</div></div>
-                    <div class="central-toolbar">
-                        <div class="central-filters">
-                            <input type="text" class="search-box" id="centralSearch" placeholder="Buscar ID, CPF, nome ou observação" oninput="renderCentralEsocial()" style="width:260px;">
-                            <select id="centralMonth" onchange="renderCentralEsocial()"><option value="">Todos os meses</option></select>
-                            <select id="centralSituation" onchange="renderCentralEsocial()"><option value="">Todas as situações</option><option>Reenviado</option><option>Aceito</option><option>Dispensado Automaticamente</option><option>Rejeitado</option><option>Outro</option><option value="__SEM__">Sem situação</option></select>
-                            <select id="centralResp" onchange="renderCentralEsocial()"><option value="">Todos responsáveis</option><option value="__SEM__">Sem responsável</option></select>
-                            <button class="btn btn-sm btn-outline" onclick="resetCentralFilters()">Limpar filtros</button>
+                <div class="card central-filter-panel">
+                    <div class="central-filters central-period-filters" role="group" aria-label="Período dos eventos">
+                        <div class="central-filter">
+                            <label for="centralMonth">Mês no PolarE</label>
+                            <select id="centralMonth" onchange="renderCentralEsocial()"></select>
                         </div>
-                        <span class="competence-lock" id="centralCompetenceStatus">Quadros separados por mês</span>
+                        <div class="central-filter">
+                            <label for="centralReference">Competência do eSocial</label>
+                            <select id="centralReference" onchange="renderCentralEsocial()"><option value="">Todas as competências</option></select>
+                        </div>
                     </div>
-                    <div id="centralMonthlyBoards" style="margin-top:12px;"></div>
+                    <div class="central-filters" role="group" aria-label="Busca e filtros dos eventos">
+                        <div class="central-filter central-filter-search">
+                            <label for="centralSearch">Buscar evento</label>
+                            <input type="search" id="centralSearch" placeholder="ID, CPF, nome ou observação" oninput="renderCentralEsocial()">
+                        </div>
+                        <div class="central-filter">
+                            <label for="centralSituation">Situação</label>
+                            <select id="centralSituation" onchange="renderCentralEsocial()"><option value="">Todas as situações</option><option>Reenviado</option><option>Aceito</option><option>Dispensado Automaticamente</option><option>Rejeitado</option><option>Outro</option><option value="__SEM__">Sem situação</option></select>
+                        </div>
+                        <div class="central-filter">
+                            <label for="centralResp">Responsável</label>
+                            <select id="centralResp" onchange="renderCentralEsocial()"><option value="">Todos os responsáveis</option><option value="__SEM__">Sem responsável</option></select>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="resetCentralFilters()">Limpar filtros</button>
+                    </div>
                 </div>
+                <div class="central-kpis" id="centralKpis"></div>
+                <div id="centralMonthlyBoards"></div>
             </div>
 
             <!-- PAGE: CALENDARIO -->
@@ -2736,7 +2767,7 @@
                         <div class="polare-filter"><label for="polareServer">Servidor responsável</label><select id="polareServer" onchange="renderPolareReport()"><option value="">Todos os servidores</option></select></div>
                         <button class="btn btn-sm btn-outline" onclick="resetPolareFilters()">Mês atual e todos</button>
                     </div>
-                    <div class="central-import-note" style="margin-top:12px;margin-bottom:0;"><span>ℹ️</span><div>Para o <strong>Lepisma</strong>, o mês considera a Data de Saída. Para a <strong>Central eSocial</strong>, considera o mês de inclusão informado na importação. No detalhamento, o Lepisma mostra o número do processo e a Central mostra o ID do evento.</div></div>
+                    <div class="central-import-note" style="margin-top:12px;margin-bottom:0;"><span>ℹ️</span><div>Para o <strong>Lepisma</strong>, o mês considera a Data de Saída. Para os eventos da <strong>Central eSocial</strong>, vale o campo <strong>Mês no PolarE</strong> informado na importação. No detalhamento, o Lepisma mostra o número do processo e a Central mostra o ID do evento.</div></div>
                 </div>
                 <div class="polare-kpis" id="polareKpis"></div>
                 <div class="polare-layout">
@@ -3507,7 +3538,7 @@
             const selected = select.value;
             const names = new Set(getServerNames(true));
             (all || []).forEach(item => { if (String(item.responsavel || '').trim()) names.add(item.responsavel); });
-            select.innerHTML = '<option value="">Todos responsáveis</option><option value="__SEM__">Sem responsável</option>' +
+            select.innerHTML = '<option value="">Todos os responsáveis</option><option value="__SEM__">Sem responsável</option>' +
                 [...names].sort((a,b) => a.localeCompare(b, 'pt-BR')).map(name => `<option value="${escHtml(name)}">${escHtml(name)}</option>`).join('');
             if (selected === '__SEM__' || names.has(selected)) select.value = selected;
         }
@@ -5506,9 +5537,9 @@
         };
 
         // ==================== RENDER ALL ====================
-        function renderAll() {
+        function renderAll(centralPeriod) {
             renderDashboard();
-            renderCentralEsocial();
+            renderCentralEsocial(centralPeriod);
             renderTimeline();
             renderCalendar();
             renderDeadlineCalculator();
@@ -5642,7 +5673,7 @@
             navigateTo('central');
             const resp = document.getElementById('centralResp');
             if (resp && server) resp.value = server;
-            renderCentralEsocial();
+            renderCentralEsocial({ polareMonth: '', reference: '' });
         };
 
         window.openMyLepismaQueue = function() {
@@ -5732,32 +5763,81 @@
             return label.charAt(0).toUpperCase() + label.slice(1);
         }
 
-        function populateCentralMonthFilter(all) {
-            const select = document.getElementById('centralMonth');
-            if (!select) return;
-            const selected = select.value;
-            const months = [...new Set(all.map(item => item._competencia))].sort().reverse();
-            select.innerHTML = '<option value="">Todos os meses</option>' + months.map(key =>
-                `<option value="${key}">${formatMonthBoardTitle(key)}</option>`
-            ).join('');
-            if (months.includes(selected)) select.value = selected;
+        function populateCentralMonthFilter(select, allLabel, keys, selected = select.value) {
+            const months = [...new Set(keys)].filter(Boolean).sort().reverse();
+            select.replaceChildren(new Option(allLabel, ''), ...months.map(key => new Option(formatMonthBoardTitle(key), key)));
+            select.value = months.includes(selected) ? selected : '';
         }
 
-        function renderCentralEsocial() {
+        function buildCentralReferenceBoard(compKey, rows) {
+            const title = escHtml(formatMonthBoardTitle(compKey));
+            const closed = isCompetenciaClosed(compKey);
+            rows.sort((a, b) =>
+                String(a.dataCriacao || '').localeCompare(String(b.dataCriacao || '')) ||
+                String(a.idEvento || '').localeCompare(String(b.idEvento || ''))
+            );
+            const body = rows.map(item => {
+                const currentSituation = getCentralSituation(item);
+                const caseArgs = `'${compKey}','${item._arrName}',${item._idx}`;
+                const recordId = item.idEvento || centralActivityIdentity(item, compKey);
+                const situationOptions = '<option value="">Selecionar...</option>' + CENTRAL_SITUATIONS.map(option =>
+                    `<option class="${centralSituationClass(option)}" value="${option}" ${currentSituation === option ? 'selected' : ''}>${option}</option>`
+                ).join('');
+                const otherInput = currentSituation === 'Outro'
+                    ? `<input aria-label="Descrição da situação" value="${escHtml(item.situacaoOutro || '')}" placeholder="Descreva a situação" onchange="updateCentralOther(${caseArgs},this.value)">`
+                    : '';
+                return `<tr>
+                    <td><span class="event-id">${escHtml(item.idEvento || 'ID não informado')}</span><span class="event-origin ${item._type}">${item._type === 'rejeicao' ? 'Rejeitado' : 'Retido'}</span></td>
+                    <td><span class="server-data"><strong>${escHtml(item.nome || '—')}</strong><span class="central-server-cpf">${escHtml(item.cpf || '—')}</span></span></td>
+                    <td><select aria-label="Servidor responsável" onchange="updateCentralCase(${caseArgs},'responsavel',this.value)">${responsibleOptions(item.responsavel)}</select></td>
+                    <td><div class="situation-stack"><select aria-label="Situação" class="situation-select ${centralSituationClass(currentSituation)}" onchange="updateCentralCase(${caseArgs},'situacao',this.value)">${situationOptions}</select>${otherInput}</div></td>
+                    <td><textarea aria-label="Observação" class="central-observation" onchange="updateCentralCase(${caseArgs},'obs',this.value)" placeholder="Escreva uma observação sobre o evento">${escHtml(item.obs || '')}</textarea></td>
+                    <td><div class="central-actions">
+                        <button type="button" class="btn btn-sm btn-outline" onclick="openCentralHistory(this.dataset.event,'${compKey}')" data-event="${escHtml(encodeURIComponent(recordId))}">Ver histórico</button>
+                        <button type="button" class="btn btn-sm btn-outline" onclick="deleteCentralCase(${caseArgs},this.dataset.event)" data-event="${escHtml(recordId)}">Excluir</button>
+                    </div></td>
+                </tr>`;
+            }).join('');
+            return `<section class="central-reference-board">
+                <header class="central-reference-header">
+                    <div><span class="monthly-board-label">Competência do eSocial</span><h4>${title}</h4></div>
+                    <div class="central-reference-meta">
+                        <span class="monthly-board-count">${rows.length} evento${rows.length === 1 ? '' : 's'}</span>
+                        <span class="competence-lock${closed ? ' closed' : ''}">${closed ? 'Competência encerrada' : 'Competência aberta'}</span>
+                    </div>
+                </header>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Eventos da competência ${title}">
+                    <table><thead><tr><th scope="col">ID do evento</th><th scope="col">Servidor / CPF</th><th scope="col">Responsável</th><th scope="col">Situação</th><th scope="col">Observação</th><th scope="col">Ações</th></tr></thead><tbody>${body}</tbody></table>
+                </div>
+            </section>`;
+        }
+
+        function renderCentralEsocial({ polareMonth, reference } = {}) {
             const boards = document.getElementById('centralMonthlyBoards');
             const kpis = document.getElementById('centralKpis');
             if (!boards || !kpis) return;
-            const all = getCentralCasesAllMonths();
-            populateCentralMonthFilter(all);
+            const monthSelect = document.getElementById('centralMonth');
+            const referenceSelect = document.getElementById('centralReference');
+            const currentMonth = getLocalDateKey().slice(0, 7);
+            const month = polareMonth ?? (monthSelect.options.length ? monthSelect.value : currentMonth);
+            const all = getCentralCasesAllMonths().map(item => ({
+                ...item,
+                _polareMonth: centralInclusionMonth(item, item._competencia)
+            }));
+            populateCentralMonthFilter(monthSelect, 'Todos os meses', [currentMonth, month, ...all.map(item => item._polareMonth)], month);
+            const monthRows = month ? all.filter(item => item._polareMonth === month) : all;
+            populateCentralMonthFilter(referenceSelect, 'Todas as competências', monthRows.map(item => item._competencia), reference);
             populateCentralResponsibleFilter(all);
+            const selectedReference = referenceSelect.value;
+            const periodRows = selectedReference ? monthRows.filter(item => item._competencia === selectedReference) : monthRows;
 
-            const withoutSituation = all.filter(x => !getCentralSituation(x)).length;
-            const resent = all.filter(x => getCentralSituation(x) === 'Reenviado').length;
-            const accepted = all.filter(x => getCentralSituation(x) === 'Aceito').length;
-            const dismissed = all.filter(x => getCentralSituation(x) === 'Dispensado Automaticamente').length;
-            const rejected = all.filter(x => getCentralSituation(x) === 'Rejeitado').length;
+            const withoutSituation = periodRows.filter(x => !getCentralSituation(x)).length;
+            const resent = periodRows.filter(x => getCentralSituation(x) === 'Reenviado').length;
+            const accepted = periodRows.filter(x => getCentralSituation(x) === 'Aceito').length;
+            const dismissed = periodRows.filter(x => getCentralSituation(x) === 'Dispensado Automaticamente').length;
+            const rejected = periodRows.filter(x => getCentralSituation(x) === 'Rejeitado').length;
             kpis.innerHTML = `
-                <div class="central-kpi central-kpi-info"><span>Total S-1210</span><strong>${all.length}</strong><small>Todos os meses</small></div>
+                <div class="central-kpi central-kpi-info"><span>Total S-1210</span><strong>${periodRows.length}</strong><small>${month || selectedReference ? 'Período selecionado' : 'Todos os períodos'}</small></div>
                 <div class="central-kpi ${withoutSituation ? 'central-kpi-warning' : 'central-kpi-success'}"><span>Sem situação</span><strong>${withoutSituation}</strong><small>Aguardando atualização</small></div>
                 <div class="central-kpi"><span>Reenviados</span><strong>${resent}</strong><small>Enviados novamente</small></div>
                 <div class="central-kpi central-kpi-success"><span>Aceitos</span><strong>${accepted}</strong><small>Processados com sucesso</small></div>
@@ -5765,12 +5845,10 @@
                 <div class="central-kpi central-kpi-danger"><span>Rejeitados</span><strong>${rejected}</strong><small>Ainda exigem análise</small></div>`;
 
             const q = (document.getElementById('centralSearch')?.value || '').trim().toLowerCase();
-            const month = document.getElementById('centralMonth')?.value || '';
             const situation = document.getElementById('centralSituation')?.value || '';
             const resp = document.getElementById('centralResp')?.value || '';
-            const filtered = all.filter(item => {
+            const filtered = periodRows.filter(item => {
                 const itemSituation = getCentralSituation(item);
-                if (month && item._competencia !== month) return false;
                 if (situation === '__SEM__' && itemSituation) return false;
                 if (situation && situation !== '__SEM__' && itemSituation !== situation) return false;
                 if (resp === '__SEM__' && String(item.responsavel || '').trim()) return false;
@@ -5782,55 +5860,32 @@
                 return true;
             });
 
-            const grouped = filtered.reduce((acc, item) => {
-                (acc[item._competencia] ||= []).push(item);
-                return acc;
-            }, {});
-            const monthKeys = Object.keys(grouped).sort().reverse();
-            const lock = document.getElementById('centralCompetenceStatus');
-            if (lock) {
-                lock.className = 'competence-lock';
-                lock.textContent = monthKeys.length === 1 ? '1 quadro mensal' : `${monthKeys.length} quadros mensais`;
+            const grouped = new Map();
+            for (const item of filtered) {
+                if (!grouped.has(item._polareMonth)) grouped.set(item._polareMonth, new Map());
+                const references = grouped.get(item._polareMonth);
+                if (!references.has(item._competencia)) references.set(item._competencia, []);
+                references.get(item._competencia).push(item);
             }
-
-            boards.innerHTML = monthKeys.map(compKey => {
-                const rows = grouped[compKey].sort((a, b) =>
-                    String(a.dataCriacao || '').localeCompare(String(b.dataCriacao || '')) ||
-                    String(a.idEvento || '').localeCompare(String(b.idEvento || ''))
-                );
-                const closed = isCompetenciaClosed(compKey);
-                const body = rows.map(item => {
-                    const currentSituation = getCentralSituation(item);
-                    const situationOptions = '<option value="">Selecionar...</option>' + CENTRAL_SITUATIONS.map(option =>
-                        `<option class="${centralSituationClass(option)}" value="${option}" ${currentSituation === option ? 'selected' : ''}>${option}</option>`
-                    ).join('');
-                    const otherInput = currentSituation === 'Outro'
-                        ? `<input value="${escHtml(item.situacaoOutro || '')}" placeholder="Descreva a situação" onchange="updateCentralOther('${compKey}','${item._arrName}',${item._idx},this.value)">`
-                        : '';
-                    return `<tr>
-                        <td><span class="event-id">${escHtml(item.idEvento || 'ID não informado')}</span><span class="event-origin ${item._type}">${item._type === 'rejeicao' ? 'Rejeitado' : 'Retido'}</span></td>
-                        <td>${formatCompKey(centralInclusionMonth(item, compKey))}</td>
-                        <td><span class="server-data">${escHtml(item.cpf || '—')}</span></td>
-                        <td><span class="server-data"><strong>${escHtml(item.nome || '—')}</strong></span></td>
-                        <td><select onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'responsavel',this.value)">${responsibleOptions(item.responsavel)}</select></td>
-                        <td><div class="situation-stack"><select class="situation-select ${centralSituationClass(currentSituation)}" onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'situacao',this.value)">${situationOptions}</select>${otherInput}</div></td>
-                        <td><textarea class="central-observation" onchange="updateCentralCase('${compKey}','${item._arrName}',${item._idx},'obs',this.value)" placeholder="Escreva uma observação sobre o evento">${escHtml(item.obs || '')}</textarea></td>
-                        <td><button class="btn btn-sm btn-outline" onclick="openCentralHistory('${encodeURIComponent(item.idEvento || centralActivityIdentity(item, compKey))}','${compKey}')">Ver histórico</button> <button class="btn btn-sm btn-outline" onclick="deleteCentralCase('${compKey}','${item._arrName}',${item._idx},this.dataset.event)" data-event="${escHtml(item.idEvento || centralActivityIdentity(item, compKey))}">Excluir</button></td>
-                    </tr>`;
-                }).join('');
-                return `<section class="monthly-board">
-                    <div class="monthly-board-header">
-                        <div class="monthly-board-title"><strong>${formatMonthBoardTitle(compKey)}</strong><span>${rows.length} evento${rows.length === 1 ? '' : 's'} S-1210</span></div>
-                        <span class="competence-lock${closed ? ' closed' : ''}">${closed ? '🔒 Mês encerrado' : '🔓 Mês aberto'}</span>
-                    </div>
-                    <div class="table-wrap"><table><thead><tr><th>ID Evento</th><th>Mês de inclusão</th><th>CPF Servidor</th><th>Nome do Servidor</th><th>Servidor Responsável</th><th>Situação</th><th>Observação</th><th>Ações</th></tr></thead><tbody>${body}</tbody></table></div>
+            boards.innerHTML = [...grouped.keys()].sort().reverse().map(key => {
+                const references = grouped.get(key);
+                const count = [...references.values()].reduce((total, rows) => total + rows.length, 0);
+                const content = [...references.keys()].sort().reverse().map(compKey => buildCentralReferenceBoard(compKey, references.get(compKey))).join('');
+                return `<section class="monthly-board${key === currentMonth ? ' is-current' : ''}">
+                    <header class="monthly-board-header">
+                        <div><span class="monthly-board-label">Mês no PolarE</span><h3>${escHtml(formatMonthBoardTitle(key))}</h3></div>
+                        <span class="monthly-board-count">${count} evento${count === 1 ? '' : 's'} S-1210</span>
+                    </header>
+                    ${content}
                 </section>`;
-            }).join('') || '<div class="central-empty">Nenhum evento S-1210 encontrado com os filtros atuais. Importe a planilha gerada pelo eSocial para iniciar o tratamento.</div>';
+            }).join('') || `<div class="central-empty" role="status">${all.length
+                ? 'Nenhum evento S-1210 encontrado com os filtros selecionados.'
+                : 'Nenhum evento S-1210 cadastrado. Importe a planilha do eSocial para iniciar o tratamento.'}</div>`;
         }
         window.renderCentralEsocial = renderCentralEsocial;
 
         window.resetCentralFilters = function() {
-            ['centralSearch','centralMonth','centralSituation','centralResp'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+            ['centralSearch','centralMonth','centralReference','centralSituation','centralResp'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
             renderCentralEsocial();
         };
 
@@ -6067,7 +6122,27 @@
                 const rej=parsed.filter(x=>x.type==='rejeicao').length, ret=parsed.filter(x=>x.type==='retido').length;
                 const months=[...new Set(parsed.map(x=>x.competencia))].sort().reverse();
                 const overlay=document.getElementById('modalOverlay'), content=document.getElementById('modalContent');
-                content.innerHTML=`<span class="eyebrow">IMPORTAÇÃO S-1210</span><h3>Conferir eventos do eSocial</h3><p class="modal-intro">Arquivo: <strong>${escHtml(file.name)}</strong></p><div class="report-preview-grid"><div><span>Total identificado</span><strong>${parsed.length}</strong></div><div><span>Rejeitados</span><strong>${rej}</strong></div><div><span>Retidos</span><strong>${ret}</strong></div></div><div class="report-preview-grid"><label>Mês de inclusão (PolarE)<input required id="importInclusion" type="month" value="${getLocalDateKey().slice(0,7)}"></label><label>Mês de referência da planilha<input required id="importReference" type="month" value="${months.length === 1 ? escHtml(months[0]) : ''}"></label></div><div class="import-preview-list">${parsed.slice(0,12).map(x=>`<div class="import-preview-item"><span>${x.type==='rejeicao'?'Rejeitado':'Retido'}</span><span>${escHtml(x.cpf||'Sem CPF')}</span><strong>${escHtml(x.nome||'Sem nome')}</strong><span>${escHtml(x.dataCriacao)}</span></div>`).join('')}</div><p class="modal-intro" style="margin-top:9px;">A referência escolhida vale para toda a planilha. Eventos já cadastrados nessa referência mantêm o mês da inclusão original. Novos eventos receberão responsável automaticamente; eventos já existentes manterão a situação e a observação registradas.</p><div class="modal-actions"><button class="btn btn-outline" onclick="closeModalDirect()">Cancelar</button><button class="btn btn-primary" onclick="confirmEsocialImport()">Confirmar importação</button></div>`;
+                content.innerHTML = `
+                    <span class="eyebrow">IMPORTAÇÃO S-1210</span>
+                    <h3>Conferir eventos do eSocial</h3><p class="modal-intro"><strong>${escHtml(file.name)}</strong></p>
+                    <div class="report-preview-grid">
+                        <div><span>Total identificado</span><strong>${parsed.length}</strong></div>
+                        <div><span>Rejeitados</span><strong>${rej}</strong></div>
+                        <div><span>Retidos</span><strong>${ret}</strong></div>
+                    </div>
+                    <div class="report-preview-grid">
+                        <div class="central-filter">
+                            <label for="importInclusion">Mês no PolarE</label>
+                            <input required id="importInclusion" type="month" value="${getLocalDateKey().slice(0,7)}">
+                        </div>
+                        <div class="central-filter">
+                            <label for="importReference">Competência do eSocial</label>
+                            <input required id="importReference" type="month" value="${months.length === 1 ? escHtml(months[0]) : ''}">
+                        </div>
+                    </div>
+                    <div class="import-preview-list">${parsed.slice(0,12).map(x=>`<div class="import-preview-item"><span>${x.type==='rejeicao'?'Rejeitado':'Retido'}</span><span>${escHtml(x.cpf||'Sem CPF')}</span><strong>${escHtml(x.nome||'Sem nome')}</strong><span>${escHtml(x.dataCriacao)}</span></div>`).join('')}</div>
+                    <p class="modal-intro" style="margin-top:9px;">A competência do eSocial vale para toda a planilha. O mês no PolarE vale para os novos eventos, que recebem um responsável automaticamente. Eventos já cadastrados na competência mantêm o mês no PolarE, a situação e a observação.</p>
+                    <div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModalDirect()">Cancelar</button><button type="button" class="btn btn-primary" onclick="confirmEsocialImport()">Confirmar importação</button></div>`;
                 overlay.style.display='flex';
             } catch(err) { console.error(err); alert('Não foi possível importar o arquivo. '+err.message); }
         };
@@ -6098,7 +6173,7 @@
             const inclusion = document.getElementById('importInclusion').value;
             const validMonth = /^\d{4}-(0[1-9]|1[0-2])$/;
             if (!validMonth.test(reference) || !validMonth.test(inclusion)) {
-                alert('Informe o mês de inclusão e o mês de referência da planilha.');
+                alert('Informe o mês no PolarE e a competência do eSocial.');
                 return;
             }
             if (!ensureCompetenciaWritable(reference)) return;
@@ -6168,8 +6243,8 @@
             closeModalDirect();
             populateCompetenciaSelect();
             scheduleSave();
-            recordAuditChange({ source: 'Central eSocial', recordId: payload.filename || 'Importação S-1210', field: 'Importação de planilha', detail: `${added} eventos novos e ${updated} atualizados na referência ${formatCompKey(reference)}. Inclusão dos novos eventos: ${formatCompKey(inclusion)}.` });
-            renderAll();
+            recordAuditChange({ source: 'Central eSocial', recordId: payload.filename || 'Importação S-1210', field: 'Importação de planilha', detail: `${added} eventos novos e ${updated} atualizados na competência ${formatCompKey(reference)}. Mês no PolarE dos novos eventos definido para ${formatCompKey(inclusion)}.` });
+            renderAll({ polareMonth: added ? inclusion : '', reference });
             showToast(`Importação concluída: ${added} novos · ${updated} atualizados`);
         };
 
